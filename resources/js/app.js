@@ -78,6 +78,8 @@ function setLoading(button, loading, text = 'Saving…') {
 /* Form validation (client-side preview of Laravel's validation errors)       */
 /* -------------------------------------------------------------------------- */
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function fieldLabel(field) {
     return field.dataset.label ?? field.labels?.[0]?.textContent.trim() ?? 'This field';
 }
@@ -90,6 +92,15 @@ function errorElement(field) {
 
 function validationMessage(field) {
     const validity = field.validity;
+    const isBlank = field.required && !validity.badInput && !field.value.trim();
+
+    if (validity.valueMissing || isBlank) {
+        return field.dataset.requiredMessage ?? `${fieldLabel(field)} is required.`;
+    }
+
+    if (field.type === 'email' && field.value && (validity.typeMismatch || !EMAIL_PATTERN.test(field.value))) {
+        return 'Enter a valid email address, like name@example.com.';
+    }
 
     if (field.dataset.match && field.value) {
         const other = field.form.elements.namedItem(field.dataset.match);
@@ -101,14 +112,6 @@ function validationMessage(field) {
 
     if (validity.valid) {
         return '';
-    }
-
-    if (validity.valueMissing) {
-        return field.dataset.requiredMessage ?? `${fieldLabel(field)} is required.`;
-    }
-
-    if (validity.typeMismatch && field.type === 'email') {
-        return 'Enter a valid email address, like name@example.com.';
     }
 
     if (validity.tooShort) {
@@ -217,9 +220,18 @@ document.addEventListener('submit', (event) => {
     document.addEventListener(type, (event) => {
         const field = event.target;
 
-        if (field.form?.matches('[data-demo-form]') && field.getAttribute('aria-invalid') === 'true') {
+        if (!field.form?.matches('[data-demo-form]')) {
+            return;
+        }
+
+        if (field.getAttribute('aria-invalid') === 'true') {
             setError(field, validationMessage(field));
         }
+
+        /* Changing a password can fix the mismatch error shown on its confirmation field. */
+        field.form
+            .querySelectorAll(`[data-match="${field.name}"][aria-invalid="true"]`)
+            .forEach((confirmation) => setError(confirmation, validationMessage(confirmation)));
     }),
 );
 

@@ -6,9 +6,9 @@
     <form method="POST" action="#" novalidate data-demo-form data-redirect="{{ route('dashboard') }}" class="mt-8 flex flex-col gap-5">
         @csrf
 
-        <x-form.input label="Full name" name="name" icon="user" autocomplete="name" placeholder="Amani Mushi" required autofocus />
+        <x-form.input label="Full name" name="name" icon="user" autocomplete="name" placeholder="Amani Mushi" maxlength="255" required autofocus />
 
-        <x-form.input label="Email address" name="email" type="email" icon="mail" autocomplete="email" placeholder="you@example.com" required />
+        <x-form.input label="Email address" name="email" type="email" icon="mail" autocomplete="email" placeholder="you@example.com" maxlength="255" required />
 
         <x-form.input label="Password" name="password" type="password" icon="lock" autocomplete="new-password" minlength="8" hint="Use at least 8 characters." required />
 
