@@ -10,9 +10,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="ExpenseFlow helps you track income, monitor expenses, manage budgets and understand your financial habits.">
+    <meta name="description" content="BucksFlow helps you track income, monitor expenses, manage budgets and understand your financial habits.">
 
-    <title>{{ $title ? "{$title} · ExpenseFlow" : 'ExpenseFlow — Take control of your money' }}</title>
+    <title>{{ $title ? "{$title} · BucksFlow" : 'BucksFlow — Take control of your money' }}</title>
 
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
 

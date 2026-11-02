@@ -1,4 +1,4 @@
-{{-- Public marketing page for ExpenseFlow. --}}
+{{-- Public marketing page for BucksFlow. --}}
 @php
     $mock = require resource_path('data/mock.php');
     $summary = $mock['summary'];
@@ -32,7 +32,7 @@
     {{-- Navbar --}}
     <header class="sticky top-0 z-40 border-b border-line/70 bg-white/95">
         <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8" aria-label="Main">
-            <a href="{{ route('home') }}" aria-label="ExpenseFlow home"><x-logo /></a>
+            <a href="{{ route('home') }}" aria-label="BucksFlow home"><x-logo /></a>
 
             <ul class="hidden items-center gap-8 md:flex">
                 @foreach ($navLinks as $label => $href)
@@ -78,7 +78,7 @@
                         Take control of <span class="text-brand-600">your money.</span>
                     </h1>
                     <p class="mt-6 text-lg leading-8 text-muted">
-                        ExpenseFlow helps you track income, monitor expenses and manage monthly budgets — so you always know where your money goes and how to keep more of it.
+                        BucksFlow helps you track income, monitor expenses and manage monthly budgets — so you always know where your money goes and how to keep more of it.
                     </p>
                     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                         <x-button size="lg" :href="route('register')">Start tracking for free <x-icon name="arrow-right" class="size-4" /></x-button>
@@ -98,7 +98,7 @@
                             <span class="size-2.5 rounded-full bg-slate-200"></span>
                             <span class="size-2.5 rounded-full bg-slate-200"></span>
                             <span class="size-2.5 rounded-full bg-slate-200"></span>
-                            <span class="ml-3 rounded-md bg-slate-100 px-3 py-1 text-[11px] text-slate-500">app.expenseflow.co.tz/dashboard</span>
+                            <span class="ml-3 rounded-md bg-slate-100 px-3 py-1 text-[11px] text-slate-500">app.bucksflow.co.tz/dashboard</span>
                         </div>
                         <div class="flex flex-col gap-4 p-4 sm:p-5">
                             <div class="grid grid-cols-3 gap-3">
@@ -234,7 +234,7 @@
                 <div>
                     <p class="text-sm font-semibold text-brand-700">Benefits</p>
                     <h2 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Spend with confidence, save without stress.</h2>
-                    <p class="mt-4 text-lg text-muted">ExpenseFlow turns scattered receipts and mobile money messages into a clear plan you can actually follow.</p>
+                    <p class="mt-4 text-lg text-muted">BucksFlow turns scattered receipts and mobile money messages into a clear plan you can actually follow.</p>
                     <dl class="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-8">
                         <div>
                             <dt class="text-sm text-muted">Average monthly savings</dt>
@@ -311,7 +311,7 @@
             </div>
         </div>
         <div class="border-t border-line">
-            <p class="mx-auto max-w-7xl px-4 py-6 text-sm text-muted sm:px-6 lg:px-8">© {{ date('Y') }} ExpenseFlow. Built with Laravel &amp; Tailwind CSS.</p>
+            <p class="mx-auto max-w-7xl px-4 py-6 text-sm text-muted sm:px-6 lg:px-8">© {{ date('Y') }} BucksFlow. Built with Laravel &amp; Tailwind CSS.</p>
         </div>
     </footer>
 </x-layouts.base>

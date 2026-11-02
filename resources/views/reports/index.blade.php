@@ -41,7 +41,7 @@
             </x-form.select>
             <noscript><x-button type="submit" variant="secondary">Apply</x-button></noscript>
         </form>
-        <x-button icon="download" data-export="#report-table" data-filename="expenseflow-report-{{ $range }}.csv">Export report</x-button>
+        <x-button icon="download" data-export="#report-table" data-filename="bucksflow-report-{{ $range }}.csv">Export report</x-button>
     </x-slot:actions>
 
     {{-- Summary --}}

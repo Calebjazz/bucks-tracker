@@ -4,7 +4,7 @@
 <x-layouts.base :title="$title" class="bg-white">
     <div class="grid min-h-dvh lg:grid-cols-[1fr_1fr] xl:grid-cols-[1fr_1.1fr]">
         <div class="flex flex-col px-4 py-6 sm:px-8 lg:px-12">
-            <a href="{{ route('home') }}" class="self-start" aria-label="ExpenseFlow home"><x-logo /></a>
+            <a href="{{ route('home') }}" class="self-start" aria-label="BucksFlow home"><x-logo /></a>
 
             <div class="flex flex-1 items-center justify-center py-12">
                 <div class="w-full max-w-sm">
@@ -12,10 +12,10 @@
                 </div>
             </div>
 
-            <p class="text-xs text-muted">© {{ date('Y') }} ExpenseFlow. All rights reserved.</p>
+            <p class="text-xs text-muted">© {{ date('Y') }} BucksFlow. All rights reserved.</p>
         </div>
 
-        <aside class="relative hidden overflow-hidden bg-brand-950 lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16" aria-label="About ExpenseFlow">
+        <aside class="relative hidden overflow-hidden bg-brand-950 lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16" aria-label="About BucksFlow">
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_10%,rgb(22_163_74/0.35),transparent_45%)]" aria-hidden="true"></div>
 
             <div class="relative max-w-md">
@@ -42,7 +42,7 @@
             </div>
 
             <figure class="relative mt-10 max-w-md">
-                <blockquote class="text-base leading-7 text-white">“I finally stopped guessing at the end of the month. ExpenseFlow showed me I was spending twice what I thought on transport.”</blockquote>
+                <blockquote class="text-base leading-7 text-white">“I finally stopped guessing at the end of the month. BucksFlow showed me I was spending twice what I thought on transport.”</blockquote>
                 <figcaption class="mt-4 flex items-center gap-3">
                     <span class="flex size-9 items-center justify-center rounded-full bg-brand-800 text-sm font-semibold text-brand-100">NJ</span>
                     <span class="text-sm"><span class="block font-semibold text-white">Neema Joseph</span><span class="text-brand-200/70">Product designer, Arusha</span></span>

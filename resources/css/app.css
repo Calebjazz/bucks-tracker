@@ -4,7 +4,7 @@
 @source '../../storage/framework/views/*.php';
 
 /*
- * ExpenseFlow design tokens.
+ * BucksFlow design tokens.
  * Each token becomes a utility automatically, e.g. bg-brand-600, text-ink, border-line.
  */
 @theme {

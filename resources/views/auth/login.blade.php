@@ -23,7 +23,7 @@
     </form>
 
     <p class="mt-8 text-center text-sm text-muted">
-        New to ExpenseFlow?
+        New to BucksFlow?
         <a href="{{ route('register') }}" class="font-semibold text-brand-700 hover:text-brand-800 hover:underline">Create an account</a>
     </p>
 </x-layouts.guest>

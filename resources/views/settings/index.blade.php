@@ -47,7 +47,7 @@
         <section class="grid gap-4 lg:grid-cols-3 lg:gap-8" aria-labelledby="preferences-heading">
             <div>
                 <h2 id="preferences-heading" class="text-base font-semibold">Preferences</h2>
-                <p class="mt-1 text-sm text-muted">How amounts and dates are shown across ExpenseFlow.</p>
+                <p class="mt-1 text-sm text-muted">How amounts and dates are shown across BucksFlow.</p>
             </div>
             <form method="POST" action="#" novalidate data-demo-form data-toast="Your preferences were saved." class="rounded-xl border border-line bg-white shadow-xs lg:col-span-2">
                 @csrf

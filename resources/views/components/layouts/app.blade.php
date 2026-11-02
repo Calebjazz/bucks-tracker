@@ -34,7 +34,7 @@
     <aside data-sidebar aria-label="Main navigation"
         class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-line bg-white transition-transform duration-200 data-open:translate-x-0 lg:w-64 lg:translate-x-0">
         <div class="flex h-16 shrink-0 items-center justify-between px-5">
-            <a href="{{ route('dashboard') }}" aria-label="ExpenseFlow overview"><x-logo /></a>
+            <a href="{{ route('dashboard') }}" aria-label="BucksFlow overview"><x-logo /></a>
             <button type="button" data-sidebar-close class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-ink lg:hidden" aria-label="Close navigation">
                 <x-icon name="x" class="size-5" />
             </button>
@@ -96,7 +96,7 @@
             <button type="button" data-sidebar-open aria-expanded="false" class="-ml-1.5 rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-ink lg:hidden" aria-label="Open navigation">
                 <x-icon name="menu" class="size-5" />
             </button>
-            <a href="{{ route('dashboard') }}" class="sm:hidden" aria-label="ExpenseFlow overview"><x-logo :with-text="false" /></a>
+            <a href="{{ route('dashboard') }}" class="sm:hidden" aria-label="BucksFlow overview"><x-logo :with-text="false" /></a>
 
             <form method="GET" action="{{ route('transactions.index') }}" role="search" class="hidden w-full max-w-sm sm:block">
                 <label for="global-search" class="sr-only">Search transactions</label>

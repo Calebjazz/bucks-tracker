@@ -3,7 +3,7 @@
 use Illuminate\Support\Carbon;
 
 /**
- * Mock data for the ExpenseFlow UI (frontend-only phase).
+ * Mock data for the BucksFlow UI (frontend-only phase).
  *
  * Views load it with: @php($mock = require resource_path('data/mock.php'))
  *

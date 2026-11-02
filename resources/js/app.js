@@ -1,5 +1,5 @@
 /**
- * ExpenseFlow UI behaviour — plain JavaScript, no framework.
+ * BucksFlow UI behaviour — plain JavaScript, no framework.
  *
  * Everything is wired through data-* attributes in the Blade views:
  *

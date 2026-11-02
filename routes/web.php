@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| ExpenseFlow — frontend-only routes
+| BucksFlow — frontend-only routes
 |--------------------------------------------------------------------------
 |
 | Every route uses Route::view(), which renders a Blade view directly
