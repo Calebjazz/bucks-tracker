@@ -24,9 +24,41 @@
     --color-brand-950: #052e16;
 
     --color-canvas: #f8fafc;
+    --color-surface: #ffffff;
     --color-ink: #0f172a;
     --color-muted: #64748b;
     --color-line: #e2e8f0;
+}
+
+/*
+ * Theming. <html data-theme="light|dark"> is set before the page paints by the script in
+ * layouts/base.blade.php, from the user's choice in Settings (System follows the OS).
+ * `dark:` utilities match it, and the neutral tokens below flip so most markup needs no dark: classes.
+ * slate-900 is left alone on purpose: overlays, tooltips and the landing preview stay dark in both themes.
+ */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+    color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-canvas: #020617;
+    --color-surface: #0f172a;
+    --color-ink: #f1f5f9;
+    --color-muted: #94a3b8;
+    --color-line: #1f2a3d;
+
+    --color-slate-50: #151f32;
+    --color-slate-100: #1e293b;
+    --color-slate-200: #2b3a50;
+    --color-slate-300: #3b4a61;
+    --color-slate-400: #7d8ba1;
+    --color-slate-500: #8f9cb0;
+    --color-slate-600: #b4bfcd;
+    --color-slate-700: #d5dce5;
 }
 
 @layer base {
@@ -46,6 +78,10 @@
 
     dialog::backdrop {
         background-color: rgb(15 23 42 / 0.45);
+    }
+
+    [data-theme='dark'] dialog::backdrop {
+        background-color: rgb(2 6 23 / 0.7);
     }
 
     body:has(dialog[open]) {

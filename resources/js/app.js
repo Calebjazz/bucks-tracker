@@ -13,6 +13,7 @@
  *   data-demo-form             validates a form in the browser and fakes a successful submit
  *   data-export="#table"       downloads that table as a CSV file
  *   data-tooltip="text"        shows a tooltip on hover / focus (used by the charts)
+ *   data-theme-option          a radio (value system / light / dark) that switches and remembers the theme
  *
  * When the Laravel backend exists, remove data-demo-form from a form so it submits to the server.
  */
@@ -553,7 +554,7 @@ document.addEventListener('click', (event) => {
 const tooltip = document.createElement('div');
 tooltip.setAttribute('role', 'tooltip');
 tooltip.className =
-    'pointer-events-none fixed z-50 hidden max-w-64 rounded-lg bg-ink px-3 py-2 text-xs leading-5 whitespace-pre-line text-white shadow-lg';
+    'pointer-events-none fixed z-50 hidden max-w-64 rounded-lg bg-slate-900 px-3 py-2 text-xs leading-5 whitespace-pre-line text-white shadow-lg ring-1 ring-white/10';
 document.body.append(tooltip);
 
 function showTooltip(element, x, y) {
@@ -586,6 +587,60 @@ document.addEventListener('focusin', (event) => {
 });
 
 document.addEventListener('focusout', () => tooltip.classList.add('hidden'));
+
+/* -------------------------------------------------------------------------- */
+/* Theme: system / light / dark (Settings → Appearance)                       */
+/* -------------------------------------------------------------------------- */
+
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function themePreference() {
+    try {
+        return localStorage.getItem('theme') ?? 'system';
+    } catch {
+        return 'system';
+    }
+}
+
+function applyTheme(preference = themePreference()) {
+    const isDark = preference === 'dark' || (preference !== 'light' && systemDark.matches);
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+}
+
+export function setTheme(preference) {
+    try {
+        preference === 'system' ? localStorage.removeItem('theme') : localStorage.setItem('theme', preference);
+    } catch {
+        /* Storage blocked (private mode): the choice still applies until the page is left. */
+    }
+
+    applyTheme(preference);
+}
+
+/* "System" follows the OS live, e.g. when it switches to dark mode at sunset. */
+systemDark.addEventListener('change', () => applyTheme());
+
+/* Another tab changed the theme. */
+window.addEventListener('storage', (event) => {
+    if (event.key === 'theme') {
+        applyTheme();
+        syncThemeInputs();
+    }
+});
+
+function syncThemeInputs() {
+    document.querySelectorAll('input[data-theme-option]').forEach((input) => {
+        input.checked = input.value === themePreference();
+    });
+}
+
+syncThemeInputs();
+
+document.addEventListener('change', (event) => {
+    if (event.target.matches('input[data-theme-option]')) {
+        setTheme(event.target.value);
+    }
+});
 
 /* -------------------------------------------------------------------------- */
 /* Flash messages from Laravel: session()->flash('status', '…')               */
