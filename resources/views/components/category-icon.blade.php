@@ -6,7 +6,7 @@
     $icons = ['sm' => 'size-4', 'md' => 'size-5', 'lg' => 'size-6'];
 @endphp
 
-<span {{ $attributes->class("inline-flex shrink-0 items-center justify-center {$boxes[$size]}") }}
-    style="background-color: {{ $category['color'] }}1a; color: color-mix(in oklab, {{ $category['color'] }} 82%, black);">
+<span {{ $attributes->class("inline-flex shrink-0 items-center justify-center {$boxes[$size]} bg-[color-mix(in_oklab,var(--category-color)_10%,transparent)] text-[color-mix(in_oklab,var(--category-color)_82%,black)] dark:bg-[color-mix(in_oklab,var(--category-color)_18%,transparent)] dark:text-[color-mix(in_oklab,var(--category-color)_70%,white)]") }}
+    style="--category-color: {{ $category['color'] }}">
     <x-icon :name="$category['icon']" class="{{ $icons[$size] }}" />
 </span>

@@ -64,15 +64,15 @@
 
     @if ($type)
         <div class="mb-6 grid gap-4 sm:grid-cols-3">
-            <div class="rounded-xl border border-line bg-white p-4 shadow-xs">
+            <div class="rounded-xl border border-line bg-surface p-4 shadow-xs">
                 <p class="text-sm text-muted">Total {{ $type === 'income' ? 'received' : 'spent' }}</p>
-                <p @class(['mt-1 text-xl font-semibold', 'text-brand-700' => $type === 'income', 'text-red-600' => $type === 'expense'])><x-money :amount="$filtered->sum('amount')" /></p>
+                <p @class(['mt-1 text-xl font-semibold', 'text-brand-700 dark:text-brand-400' => $type === 'income', 'text-red-600 dark:text-red-400' => $type === 'expense'])><x-money :amount="$filtered->sum('amount')" /></p>
             </div>
-            <div class="rounded-xl border border-line bg-white p-4 shadow-xs">
+            <div class="rounded-xl border border-line bg-surface p-4 shadow-xs">
                 <p class="text-sm text-muted">Transactions</p>
                 <p class="mt-1 text-xl font-semibold tabular-nums">{{ $total }}</p>
             </div>
-            <div class="rounded-xl border border-line bg-white p-4 shadow-xs">
+            <div class="rounded-xl border border-line bg-surface p-4 shadow-xs">
                 <p class="text-sm text-muted">Average amount</p>
                 <p class="mt-1 text-xl font-semibold"><x-money :amount="$total ? (int) round($filtered->avg('amount')) : 0" /></p>
             </div>
@@ -87,7 +87,7 @@
                 <div class="relative">
                     <x-icon name="search" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
                     <input id="search" type="search" name="search" value="{{ $filters['search'] }}" placeholder="Search by description"
-                        class="h-10 w-full rounded-lg border border-line bg-white pr-3 pl-9 text-sm shadow-xs placeholder:text-slate-400 hover:border-slate-300 focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 focus:outline-none">
+                        class="h-10 w-full rounded-lg border border-line bg-surface pr-3 pl-9 text-sm shadow-xs placeholder:text-slate-400 hover:border-slate-300 focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 focus:outline-none">
                 </div>
             </div>
 
@@ -95,7 +95,7 @@
                 <div class="flex flex-col gap-1.5">
                     <label for="filter-type" class="text-xs font-medium text-muted">Type</label>
                     <div class="relative">
-                        <select id="filter-type" name="type" class="h-10 w-full appearance-none rounded-lg border border-line bg-white pr-9 pl-3 text-sm shadow-xs hover:border-slate-300 focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 focus:outline-none">
+                        <select id="filter-type" name="type" class="h-10 w-full appearance-none rounded-lg border border-line bg-surface pr-9 pl-3 text-sm shadow-xs hover:border-slate-300 focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 focus:outline-none">
                             <option value="">All types</option>
                             <option value="income" @selected($type === 'income')>Income</option>
                             <option value="expense" @selected($type === 'expense')>Expense</option>
@@ -108,7 +108,7 @@
             <div class="flex flex-col gap-1.5">
                 <label for="filter-category" class="text-xs font-medium text-muted">Category</label>
                 <div class="relative">
-                    <select id="filter-category" name="category" class="h-10 w-full appearance-none rounded-lg border border-line bg-white pr-9 pl-3 text-sm shadow-xs hover:border-slate-300 focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 focus:outline-none">
+                    <select id="filter-category" name="category" class="h-10 w-full appearance-none rounded-lg border border-line bg-surface pr-9 pl-3 text-sm shadow-xs hover:border-slate-300 focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 focus:outline-none">
                         <option value="">All categories</option>
                         @foreach ($visibleCategories as $category)
                             <option value="{{ $category['slug'] }}" @selected($filters['category'] === $category['slug'])>{{ $category['name'] }}</option>
@@ -120,12 +120,12 @@
 
             <div class="flex flex-col gap-1.5">
                 <label for="filter-from" class="text-xs font-medium text-muted">From</label>
-                <input id="filter-from" type="date" name="from" value="{{ $filters['from'] }}" class="h-10 w-full rounded-lg border border-line bg-white px-3 text-sm shadow-xs hover:border-slate-300 focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 focus:outline-none">
+                <input id="filter-from" type="date" name="from" value="{{ $filters['from'] }}" class="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm shadow-xs hover:border-slate-300 focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 focus:outline-none">
             </div>
 
             <div class="flex flex-col gap-1.5">
                 <label for="filter-to" class="text-xs font-medium text-muted">To</label>
-                <input id="filter-to" type="date" name="to" value="{{ $filters['to'] }}" class="h-10 w-full rounded-lg border border-line bg-white px-3 text-sm shadow-xs hover:border-slate-300 focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 focus:outline-none">
+                <input id="filter-to" type="date" name="to" value="{{ $filters['to'] }}" class="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm shadow-xs hover:border-slate-300 focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 focus:outline-none">
             </div>
 
             <div class="flex gap-2 sm:col-span-2 lg:col-span-1">
@@ -174,7 +174,7 @@
                 </p>
                 <div class="flex items-center gap-1">
                     @if ($page > 1)
-                        <a href="{{ request()->fullUrlWithQuery(['page' => $page - 1]) }}" class="inline-flex h-9 items-center gap-1 rounded-lg border border-line bg-white px-3 text-sm font-medium hover:bg-slate-50" rel="prev">
+                        <a href="{{ request()->fullUrlWithQuery(['page' => $page - 1]) }}" class="inline-flex h-9 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-sm font-medium hover:bg-slate-50" rel="prev">
                             <x-icon name="chevron-left" class="size-4" /> Previous
                         </a>
                     @else
@@ -193,7 +193,7 @@
                     @endforeach
 
                     @if ($page < $lastPage)
-                        <a href="{{ request()->fullUrlWithQuery(['page' => $page + 1]) }}" class="inline-flex h-9 items-center gap-1 rounded-lg border border-line bg-white px-3 text-sm font-medium hover:bg-slate-50" rel="next">
+                        <a href="{{ request()->fullUrlWithQuery(['page' => $page + 1]) }}" class="inline-flex h-9 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-sm font-medium hover:bg-slate-50" rel="next">
                             Next <x-icon name="chevron-right" class="size-4" />
                         </a>
                     @else

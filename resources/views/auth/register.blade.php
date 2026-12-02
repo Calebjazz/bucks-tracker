@@ -21,7 +21,7 @@
                     class="mt-0.5 size-4 shrink-0 rounded border-line accent-brand-600">
                 <span>I agree to the <a href="#" class="font-medium text-ink underline decoration-slate-300 underline-offset-2 hover:decoration-ink">Terms of Service</a> and <a href="#" class="font-medium text-ink underline decoration-slate-300 underline-offset-2 hover:decoration-ink">Privacy Policy</a>.</span>
             </label>
-            <p id="terms-error" data-error class="text-xs font-medium text-red-600" hidden></p>
+            <p id="terms-error" data-error class="text-xs font-medium text-red-600 dark:text-red-400" hidden></p>
         </div>
 
         <x-button type="submit" size="lg" class="w-full" data-loading-text="Creating your account…">Create account</x-button>
@@ -29,6 +29,6 @@
 
     <p class="mt-8 text-center text-sm text-muted">
         Already have an account?
-        <a href="{{ route('login') }}" class="font-semibold text-brand-700 hover:text-brand-800 hover:underline">Sign in</a>
+        <a href="{{ route('login') }}" class="font-semibold text-brand-700 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 hover:underline">Sign in</a>
     </p>
 </x-layouts.guest>

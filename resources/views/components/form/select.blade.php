@@ -19,7 +19,7 @@
         <select id="{{ $id }}" name="{{ $name }}" data-label="{{ $label }}" aria-describedby="{{ $id }}-error"
             @if ($hasError) aria-invalid="true" @endif
             {{ $attributes->class([
-                'block h-10 w-full appearance-none rounded-lg border border-line bg-white pr-9 pl-3 text-sm text-ink shadow-xs transition',
+                'block h-10 w-full appearance-none rounded-lg border border-line bg-surface pr-9 pl-3 text-sm text-ink shadow-xs transition',
                 'hover:border-slate-300 focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 focus:outline-none',
                 'aria-invalid:border-red-500 aria-invalid:focus:ring-red-500/15',
             ]) }}>
@@ -32,5 +32,5 @@
         <p class="text-xs text-muted">{{ $hint }}</p>
     @endif
 
-    <p id="{{ $id }}-error" data-error class="text-xs font-medium text-red-600" @unless ($hasError) hidden @endunless>{{ $errors->first($name) }}</p>
+    <p id="{{ $id }}-error" data-error class="text-xs font-medium text-red-600 dark:text-red-400" @unless ($hasError) hidden @endunless>{{ $errors->first($name) }}</p>
 </div>

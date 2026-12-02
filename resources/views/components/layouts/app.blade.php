@@ -32,7 +32,7 @@
 
     {{-- Sidebar --}}
     <aside data-sidebar aria-label="Main navigation"
-        class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-line bg-white transition-transform duration-200 data-open:translate-x-0 lg:w-64 lg:translate-x-0">
+        class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-line bg-surface transition-transform duration-200 data-open:translate-x-0 lg:w-64 lg:translate-x-0">
         <div class="flex h-16 shrink-0 items-center justify-between px-5">
             <a href="{{ route('dashboard') }}" aria-label="BucksFlow overview"><x-logo /></a>
             <button type="button" data-sidebar-close class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-ink lg:hidden" aria-label="Close navigation">
@@ -50,10 +50,10 @@
                             <a href="{{ route($item['route']) }}" @if ($active) aria-current="page" @endif
                                 @class([
                                     'group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                                    'bg-brand-50 text-brand-700' => $active,
+                                    'bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-400' => $active,
                                     'text-slate-600 hover:bg-slate-50 hover:text-ink' => ! $active,
                                 ])>
-                                <x-icon :name="$item['icon']" @class(['size-4.5', 'text-brand-600' => $active, 'text-slate-400 group-hover:text-slate-600' => ! $active]) />
+                                <x-icon :name="$item['icon']" @class(['size-4.5', 'text-brand-600 dark:text-brand-400' => $active, 'text-slate-400 group-hover:text-slate-600' => ! $active]) />
                                 {{ $item['label'] }}
                             </a>
                         </li>
@@ -67,10 +67,10 @@
                 <a href="{{ route('settings') }}" @if ($active) aria-current="page" @endif
                     @class([
                         'group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                        'bg-brand-50 text-brand-700' => $active,
+                        'bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-400' => $active,
                         'text-slate-600 hover:bg-slate-50 hover:text-ink' => ! $active,
                     ])>
-                    <x-icon name="settings" @class(['size-4.5', 'text-brand-600' => $active, 'text-slate-400 group-hover:text-slate-600' => ! $active]) />
+                    <x-icon name="settings" @class(['size-4.5', 'text-brand-600 dark:text-brand-400' => $active, 'text-slate-400 group-hover:text-slate-600' => ! $active]) />
                     Settings
                 </a>
             </div>
@@ -78,7 +78,7 @@
 
         <div class="border-t border-line p-3">
             <div class="flex items-center gap-3 rounded-lg p-2">
-                <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-800">{{ $user['initials'] }}</span>
+                <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 dark:bg-brand-500/15 text-sm font-semibold text-brand-800 dark:text-brand-300">{{ $user['initials'] }}</span>
                 <div class="min-w-0 flex-1">
                     <p class="truncate text-sm font-semibold text-ink">{{ $user['name'] }}</p>
                     <p class="truncate text-xs text-muted">{{ $user['email'] }}</p>
@@ -92,7 +92,7 @@
 
     <div class="flex min-h-dvh flex-col lg:pl-64">
         {{-- Top bar --}}
-        <header class="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-line bg-white px-4 sm:px-6 lg:px-8">
+        <header class="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-line bg-surface px-4 sm:px-6 lg:px-8">
             <button type="button" data-sidebar-open aria-expanded="false" class="-ml-1.5 rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-ink lg:hidden" aria-label="Open navigation">
                 <x-icon name="menu" class="size-5" />
             </button>
@@ -103,7 +103,7 @@
                 <div class="relative">
                     <x-icon name="search" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
                     <input id="global-search" type="search" name="search" value="{{ request('search') }}" placeholder="Search transactions…"
-                        class="h-9 w-full rounded-lg border border-line bg-slate-50 pr-3 pl-9 text-sm placeholder:text-slate-400 hover:border-slate-300 focus:border-brand-600 focus:bg-white focus:ring-3 focus:ring-brand-600/15 focus:outline-none">
+                        class="h-9 w-full rounded-lg border border-line bg-slate-50 pr-3 pl-9 text-sm placeholder:text-slate-400 hover:border-slate-300 focus:border-brand-600 focus:bg-surface focus:ring-3 focus:ring-brand-600/15 focus:outline-none">
                 </div>
             </form>
 
@@ -116,19 +116,19 @@
                 <x-dropdown width="w-80">
                     <x-slot:trigger class="relative size-9 text-slate-500 hover:bg-slate-100 hover:text-ink" aria-label="Notifications, 2 unread">
                         <x-icon name="bell" class="size-5" />
-                        <span class="absolute top-2 right-2 size-2 rounded-full bg-red-500 ring-2 ring-white"></span>
+                        <span class="absolute top-2 right-2 size-2 rounded-full bg-red-500 ring-2 ring-surface"></span>
                     </x-slot:trigger>
 
                     <div class="flex items-center justify-between px-2.5 pt-1.5 pb-2">
                         <p class="text-sm font-semibold">Notifications</p>
-                        <button type="button" role="menuitem" class="rounded text-xs font-medium text-brand-700 hover:underline">Mark all as read</button>
+                        <button type="button" role="menuitem" class="rounded text-xs font-medium text-brand-700 dark:text-brand-400 hover:underline">Mark all as read</button>
                     </div>
                     @foreach ($notifications as $notification)
                         <a href="{{ route('budgets.index') }}" role="menuitem" class="flex gap-3 rounded-lg px-2.5 py-2.5 hover:bg-slate-50 focus:bg-slate-50 focus:outline-none">
                             <span @class([
                                 'flex size-8 shrink-0 items-center justify-center rounded-full',
-                                'bg-red-50 text-red-600' => $notification['tone'] === 'danger',
-                                'bg-brand-50 text-brand-700' => $notification['tone'] === 'success',
+                                'bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400' => $notification['tone'] === 'danger',
+                                'bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-400' => $notification['tone'] === 'success',
                                 'bg-slate-100 text-slate-500' => $notification['tone'] === 'neutral',
                             ])>
                                 <x-icon :name="$notification['icon']" class="size-4" />
@@ -148,7 +148,7 @@
 
                 <x-dropdown width="w-56">
                     <x-slot:trigger class="gap-2 p-1 hover:bg-slate-100 sm:pr-2" aria-label="Open profile menu">
-                        <span class="flex size-8 items-center justify-center rounded-full bg-brand-100 text-xs font-semibold text-brand-800">{{ $user['initials'] }}</span>
+                        <span class="flex size-8 items-center justify-center rounded-full bg-brand-100 dark:bg-brand-500/15 text-xs font-semibold text-brand-800 dark:text-brand-300">{{ $user['initials'] }}</span>
                         <span class="hidden text-sm font-medium text-ink md:block">{{ $user['name'] }}</span>
                         <x-icon name="chevron-down" class="hidden size-4 text-slate-400 md:block" />
                     </x-slot:trigger>

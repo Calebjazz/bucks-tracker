@@ -49,7 +49,7 @@
                         style="left: {{ $x($index) }}%; width: {{ $count > 1 ? 100 / ($count - 1) : 100 }}%"
                         data-tooltip="{{ $point['full'] }}&#10;Spent: TZS {{ number_format($point['value']) }}">
                         <div class="absolute inset-y-0 left-1/2 hidden border-l border-slate-300 group-hover:block group-focus-visible:block"></div>
-                        <div class="absolute left-1/2 size-2.5 -translate-x-1/2 translate-y-1/2 rounded-full border-2 border-white ring-1 ring-slate-300 group-hover:size-3 group-focus-visible:size-3" style="bottom: {{ $y($point['value']) }}%; background-color: {{ $color }}"></div>
+                        <div class="absolute left-1/2 size-2.5 -translate-x-1/2 translate-y-1/2 rounded-full border-2 border-surface ring-1 ring-slate-300 group-hover:size-3 group-focus-visible:size-3" style="bottom: {{ $y($point['value']) }}%; background-color: {{ $color }}"></div>
                     </div>
                 @endforeach
             </div>

@@ -55,7 +55,7 @@
                             {{ $isIncome ? 'Income' : 'Expense' }}
                         </x-badge>
                     </td>
-                    <td @class(['px-5 py-3.5 text-right font-semibold whitespace-nowrap', 'text-brand-700' => $isIncome, 'text-red-600' => ! $isIncome])>
+                    <td @class(['px-5 py-3.5 text-right font-semibold whitespace-nowrap', 'text-brand-700 dark:text-brand-400' => $isIncome, 'text-red-600 dark:text-red-400' => ! $isIncome])>
                         <x-money :amount="$transaction['amount']" signed :type="$transaction['type']" />
                     </td>
                     <td class="py-3.5 pr-3 text-right">

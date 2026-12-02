@@ -28,9 +28,9 @@
     ];
 @endphp
 
-<x-layouts.base class="bg-white">
+<x-layouts.base class="bg-surface">
     {{-- Navbar --}}
-    <header class="sticky top-0 z-40 border-b border-line/70 bg-white/95">
+    <header class="sticky top-0 z-40 border-b border-line/70 bg-surface/95">
         <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8" aria-label="Main">
             <a href="{{ route('home') }}" aria-label="BucksFlow home"><x-logo /></a>
 
@@ -66,16 +66,16 @@
     <main>
         {{-- Hero --}}
         <section class="relative overflow-hidden">
-            <div class="absolute inset-x-0 top-0 -z-10 h-[620px] bg-linear-to-b from-brand-50/70 to-white" aria-hidden="true"></div>
+            <div class="absolute inset-x-0 top-0 -z-10 h-[620px] bg-linear-to-b from-brand-50/70 dark:from-brand-500/10 to-surface" aria-hidden="true"></div>
 
             <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:px-8 lg:pt-20 lg:pb-28">
                 <div class="max-w-xl">
-                    <p class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3 py-1 text-xs font-medium text-brand-800 shadow-xs">
+                    <p class="inline-flex items-center gap-2 rounded-full border border-brand-200 dark:border-brand-500/30 bg-surface px-3 py-1 text-xs font-medium text-brand-800 dark:text-brand-300 shadow-xs">
                         <span class="size-1.5 rounded-full bg-brand-600"></span>
                         New: budget alerts before you overspend
                     </p>
                     <h1 class="mt-6 text-4xl font-semibold tracking-tight text-ink sm:text-5xl lg:text-[56px] lg:leading-[1.05]">
-                        Take control of <span class="text-brand-600">your money.</span>
+                        Take control of <span class="text-brand-600 dark:text-brand-400">your money.</span>
                     </h1>
                     <p class="mt-6 text-lg leading-8 text-muted">
                         BucksFlow helps you track income, monitor expenses and manage monthly budgets — so you always know where your money goes and how to keep more of it.
@@ -86,7 +86,7 @@
                     </div>
                     <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
                         @foreach (['Free to start', 'No credit card needed', 'Set up in 2 minutes'] as $point)
-                            <li class="flex items-center gap-2"><x-icon name="check" class="size-4 text-brand-600" />{{ $point }}</li>
+                            <li class="flex items-center gap-2"><x-icon name="check" class="size-4 text-brand-600 dark:text-brand-400" />{{ $point }}</li>
                         @endforeach
                     </ul>
                 </div>
@@ -94,7 +94,7 @@
                 {{-- Hero visual: a live preview of the dashboard --}}
                 <div class="relative">
                     <div class="overflow-hidden rounded-2xl border border-line bg-canvas shadow-2xl shadow-slate-900/10">
-                        <div class="flex items-center gap-2 border-b border-line bg-white px-4 py-3" aria-hidden="true">
+                        <div class="flex items-center gap-2 border-b border-line bg-surface px-4 py-3" aria-hidden="true">
                             <span class="size-2.5 rounded-full bg-slate-200"></span>
                             <span class="size-2.5 rounded-full bg-slate-200"></span>
                             <span class="size-2.5 rounded-full bg-slate-200"></span>
@@ -102,23 +102,23 @@
                         </div>
                         <div class="flex flex-col gap-4 p-4 sm:p-5">
                             <div class="grid grid-cols-3 gap-3">
-                                @foreach ([['Balance', $summary['balance'], 'text-ink'], ['Income', $summary['income'], 'text-brand-700'], ['Expenses', $summary['expenses'], 'text-red-600']] as [$label, $amount, $color])
-                                    <div class="rounded-xl border border-line bg-white p-3 sm:p-4">
+                                @foreach ([['Balance', $summary['balance'], 'text-ink'], ['Income', $summary['income'], 'text-brand-700 dark:text-brand-400'], ['Expenses', $summary['expenses'], 'text-red-600 dark:text-red-400']] as [$label, $amount, $color])
+                                    <div class="rounded-xl border border-line bg-surface p-3 sm:p-4">
                                         <p class="text-[11px] font-medium text-muted sm:text-xs">{{ $label }}</p>
                                         <p class="mt-1 text-sm font-semibold tabular-nums sm:text-base {{ $color }}">{{ number_format($amount / 1_000_000, 2) }}M</p>
                                     </div>
                                 @endforeach
                             </div>
-                            <div class="rounded-xl border border-line bg-white p-4">
+                            <div class="rounded-xl border border-line bg-surface p-4">
                                 <p class="mb-3 text-sm font-semibold">Income vs. expenses</p>
                                 <x-charts.bar :data="$mock['months']" height="h-36 sm:h-44" />
                             </div>
                         </div>
                     </div>
 
-                    <div class="absolute -bottom-16 -left-4 hidden w-64 rounded-xl border border-line bg-white p-4 shadow-xl shadow-slate-900/10 sm:block lg:-left-10">
+                    <div class="absolute -bottom-16 -left-4 hidden w-64 rounded-xl border border-line bg-surface p-4 shadow-xl shadow-slate-900/10 sm:block lg:-left-10">
                         <div class="flex items-center gap-3">
-                            <span class="flex size-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600"><x-icon name="alert-triangle" class="size-4" /></span>
+                            <span class="flex size-9 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400"><x-icon name="alert-triangle" class="size-4" /></span>
                             <div>
                                 <p class="text-sm font-semibold">Rent &amp; Housing</p>
                                 <p class="text-xs text-muted">95% of budget used</p>
@@ -134,22 +134,22 @@
         <section id="features" class="scroll-mt-16 border-t border-line bg-canvas py-20 sm:py-24">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="max-w-2xl">
-                    <p class="text-sm font-semibold text-brand-700">Features</p>
+                    <p class="text-sm font-semibold text-brand-700 dark:text-brand-400">Features</p>
                     <h2 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Everything you need to manage money, nothing you don’t.</h2>
                     <p class="mt-4 text-lg text-muted">Four focused tools that work together to give you a calm, complete view of your finances.</p>
                 </div>
 
                 <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($features as $feature)
-                        <article class="flex flex-col rounded-2xl border border-line bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
-                            <span class="flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-600/10">
+                        <article class="flex flex-col rounded-2xl border border-line bg-surface p-6 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md">
+                            <span class="flex size-11 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-400 ring-1 ring-brand-600/10">
                                 <x-icon :name="$feature['icon']" class="size-5" />
                             </span>
                             <h3 class="mt-5 text-base font-semibold">{{ $feature['title'] }}</h3>
                             <p class="mt-2 flex-1 text-sm leading-6 text-muted">{{ $feature['text'] }}</p>
                             <ul class="mt-5 flex flex-col gap-2 border-t border-line pt-5">
                                 @foreach ($feature['points'] as $point)
-                                    <li class="flex items-start gap-2 text-sm text-ink"><x-icon name="check" class="mt-0.5 size-4 text-brand-600" />{{ $point }}</li>
+                                    <li class="flex items-start gap-2 text-sm text-ink"><x-icon name="check" class="mt-0.5 size-4 text-brand-600 dark:text-brand-400" />{{ $point }}</li>
                                 @endforeach
                             </ul>
                         </article>
@@ -162,7 +162,7 @@
         <section id="how-it-works" class="scroll-mt-16 py-20 sm:py-24">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="mx-auto max-w-2xl text-center">
-                    <p class="text-sm font-semibold text-brand-700">How it works</p>
+                    <p class="text-sm font-semibold text-brand-700 dark:text-brand-400">How it works</p>
                     <h2 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Clear finances in three steps</h2>
                 </div>
 
@@ -171,7 +171,7 @@
                 <ol class="relative grid gap-10 md:grid-cols-3 md:gap-8">
                     @foreach ($steps as $step)
                         <li class="relative flex flex-col items-center text-center">
-                            <span class="relative flex size-12 items-center justify-center rounded-full border border-line bg-white text-brand-700 shadow-sm">
+                            <span class="relative flex size-12 items-center justify-center rounded-full border border-line bg-surface text-brand-700 dark:text-brand-400 shadow-sm">
                                 <x-icon :name="$step['icon']" class="size-5" />
                                 <span class="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-brand-600 text-[11px] font-semibold text-white">{{ $loop->iteration }}</span>
                             </span>
@@ -185,7 +185,7 @@
         </section>
 
         {{-- Dashboard preview --}}
-        <section class="bg-ink py-20 sm:py-24" aria-labelledby="preview-heading">
+        <section class="bg-slate-900 dark:border-y dark:border-line py-20 sm:py-24" aria-labelledby="preview-heading">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="mx-auto max-w-2xl text-center">
                     <p class="text-sm font-semibold text-brand-400">Dashboard preview</p>
@@ -214,7 +214,7 @@
                                             <p class="truncate text-sm font-medium">{{ $transaction['description'] }}</p>
                                             <p class="text-xs text-muted">{{ $categories[$transaction['category']]['name'] }} · {{ $transaction['date']->format('M j') }}</p>
                                         </div>
-                                        <x-money :amount="$transaction['amount']" signed :type="$transaction['type']" @class(['text-sm font-semibold', 'text-brand-700' => $isIncome, 'text-red-600' => ! $isIncome]) />
+                                        <x-money :amount="$transaction['amount']" signed :type="$transaction['type']" @class(['text-sm font-semibold', 'text-brand-700 dark:text-brand-400' => $isIncome, 'text-red-600 dark:text-red-400' => ! $isIncome]) />
                                     </li>
                                 @endforeach
                             </ul>
@@ -232,7 +232,7 @@
         <section id="benefits" class="scroll-mt-16 py-20 sm:py-24">
             <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:px-8">
                 <div>
-                    <p class="text-sm font-semibold text-brand-700">Benefits</p>
+                    <p class="text-sm font-semibold text-brand-700 dark:text-brand-400">Benefits</p>
                     <h2 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Spend with confidence, save without stress.</h2>
                     <p class="mt-4 text-lg text-muted">BucksFlow turns scattered receipts and mobile money messages into a clear plan you can actually follow.</p>
                     <dl class="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-8">

@@ -14,7 +14,7 @@
 <x-layouts.app title="Budgets" description="Set monthly limits per category and stay ahead of overspending.">
     <x-slot:actions>
         <x-dropdown width="w-48">
-            <x-slot:trigger class="h-10 gap-2 border border-line bg-white px-3.5 text-sm font-medium text-ink shadow-xs hover:bg-slate-50">
+            <x-slot:trigger class="h-10 gap-2 border border-line bg-surface px-3.5 text-sm font-medium text-ink shadow-xs hover:bg-slate-50">
                 <x-icon name="calendar" class="size-4 text-slate-500" />
                 {{ $mock['period']['label'] }}
                 <x-icon name="chevron-down" class="size-4 text-slate-400" />
@@ -52,7 +52,7 @@
                 <dl class="grid grid-cols-3 divide-x divide-line rounded-xl border border-line bg-slate-50/60">
                     <div class="p-4">
                         <dt class="text-xs text-muted">Remaining</dt>
-                        <dd class="mt-1 text-base font-semibold text-brand-700 tabular-nums sm:text-lg">{{ number_format($summary['budget_remaining']) }}</dd>
+                        <dd class="mt-1 text-base font-semibold text-brand-700 dark:text-brand-400 tabular-nums sm:text-lg">{{ number_format($summary['budget_remaining']) }}</dd>
                     </div>
                     <div class="p-4">
                         <dt class="text-xs text-muted">Per day left</dt>
@@ -75,8 +75,8 @@
                     @endphp
                     <div role="listitem" @class([
                         'flex items-start gap-3 rounded-xl border px-4 py-3 text-sm',
-                        'border-red-200 bg-red-50 text-red-800' => $alert['status'] === 'exceeded',
-                        'border-amber-200 bg-amber-50 text-amber-900' => $alert['status'] === 'warning',
+                        'border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 text-red-800 dark:text-red-300' => $alert['status'] === 'exceeded',
+                        'border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 text-amber-900 dark:text-amber-200' => $alert['status'] === 'warning',
                     ])>
                         <x-icon :name="$alert['status'] === 'exceeded' ? 'alert-circle' : 'alert-triangle'" class="mt-0.5 size-4" />
                         <p class="flex-1">
@@ -101,8 +101,8 @@
                     $editData = json_encode(['title' => 'Edit budget', 'fields' => ['category' => $budget['category'], 'amount' => $budget['limit'], 'period' => 'monthly']]);
                 @endphp
                 <li data-deletable @class([
-                    'flex flex-col rounded-xl border bg-white p-5 shadow-xs',
-                    'border-red-200' => $budget['status'] === 'exceeded',
+                    'flex flex-col rounded-xl border bg-surface p-5 shadow-xs',
+                    'border-red-200 dark:border-red-500/30' => $budget['status'] === 'exceeded',
                     'border-line' => $budget['status'] !== 'exceeded',
                 ])>
                     <div class="flex items-start gap-3">
@@ -128,7 +128,7 @@
 
                     <div class="mt-3 flex items-center justify-between gap-2 text-xs">
                         <x-budget-status :status="$budget['status']" />
-                        <span @class(['font-medium tabular-nums', 'text-red-600' => $left < 0, 'text-muted' => $left >= 0])>
+                        <span @class(['font-medium tabular-nums', 'text-red-600 dark:text-red-400' => $left < 0, 'text-muted' => $left >= 0])>
                             {{ $left < 0 ? 'TZS '.number_format(abs($left)).' over' : 'TZS '.number_format($left).' left' }}
                         </span>
                     </div>

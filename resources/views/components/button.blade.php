@@ -14,7 +14,7 @@
 
     $variants = [
         'primary' => 'bg-brand-600 text-white shadow-xs hover:bg-brand-700 active:bg-brand-800',
-        'secondary' => 'border border-line bg-white text-ink shadow-xs hover:border-slate-300 hover:bg-slate-50 active:bg-slate-100',
+        'secondary' => 'border border-line bg-surface text-ink shadow-xs hover:border-slate-300 hover:bg-slate-50 active:bg-slate-100',
         'ghost' => 'text-muted hover:bg-slate-100 hover:text-ink active:bg-slate-200',
         'danger' => 'bg-red-600 text-white shadow-xs hover:bg-red-700 active:bg-red-800',
     ];

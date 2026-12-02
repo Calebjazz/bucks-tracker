@@ -50,7 +50,7 @@
         <x-stat-card label="Total expenses" icon="arrow-up-right" :amount="$summary['expenses']" :change="$summary['expenses_change']" :good-when-up="false" comparison="vs previous period" />
         <x-stat-card label="Net savings" icon="piggy-bank" :amount="$summary['net']">
             <p class="mt-2 text-xs text-muted">
-                You saved <span class="font-semibold text-brand-700">{{ $summary['savings_rate'] }}%</span> of your income
+                You saved <span class="font-semibold text-brand-700 dark:text-brand-400">{{ $summary['savings_rate'] }}%</span> of your income
             </p>
         </x-stat-card>
     </div>
@@ -105,7 +105,7 @@
                             </td>
                             <td class="px-5 py-3 text-right text-muted tabular-nums">{{ $row['count'] }}</td>
                             <td class="hidden px-5 py-3 text-right text-muted tabular-nums md:table-cell">{{ number_format($row['average']) }}</td>
-                            <td @class(['px-5 py-3 text-right font-semibold tabular-nums', 'text-brand-700' => $isIncome, 'text-red-600' => ! $isIncome])>{{ $isIncome ? '+' : '−' }}{{ number_format($row['total']) }}</td>
+                            <td @class(['px-5 py-3 text-right font-semibold tabular-nums', 'text-brand-700 dark:text-brand-400' => $isIncome, 'text-red-600 dark:text-red-400' => ! $isIncome])>{{ $isIncome ? '+' : '−' }}{{ number_format($row['total']) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -115,7 +115,7 @@
                         <td class="hidden sm:table-cell"></td>
                         <td class="px-5 py-3 text-right tabular-nums">{{ $rows->sum('count') }}</td>
                         <td class="hidden md:table-cell"></td>
-                        <td class="px-5 py-3 text-right text-brand-700 tabular-nums">+{{ number_format($summary['net']) }}</td>
+                        <td class="px-5 py-3 text-right text-brand-700 dark:text-brand-400 tabular-nums">+{{ number_format($summary['net']) }}</td>
                     </tr>
                 </tfoot>
             </table>

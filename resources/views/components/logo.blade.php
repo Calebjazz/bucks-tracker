@@ -8,6 +8,6 @@
         </svg>
     </span>
     @if ($withText)
-        <span @class(['text-[17px] font-semibold tracking-tight', 'text-white' => $inverted, 'text-ink' => ! $inverted])>Bucks<span @class(['text-brand-400' => $inverted, 'text-brand-600' => ! $inverted])>Flow</span></span>
+        <span @class(['text-[17px] font-semibold tracking-tight', 'text-white' => $inverted, 'text-ink' => ! $inverted])>Bucks<span @class(['text-brand-400' => $inverted, 'text-brand-600 dark:text-brand-400' => ! $inverted])>Flow</span></span>
     @endif
 </span>

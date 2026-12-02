@@ -13,7 +13,7 @@
 <x-layouts.app title="Overview" description="Good to see you, {{ explode(' ', $mock['user']['name'])[0] }}. Here’s your money at a glance.">
     <x-slot:actions>
         <x-dropdown width="w-56" align="right">
-            <x-slot:trigger class="h-10 gap-2 border border-line bg-white px-3.5 text-sm font-medium text-ink shadow-xs hover:bg-slate-50">
+            <x-slot:trigger class="h-10 gap-2 border border-line bg-surface px-3.5 text-sm font-medium text-ink shadow-xs hover:bg-slate-50">
                 <x-icon name="calendar" class="size-4 text-slate-500" />
                 {{ $mock['period']['range'] }}
                 <x-icon name="chevron-down" class="size-4 text-slate-400" />
@@ -54,7 +54,7 @@
             <ol class="grid gap-4 border-t border-line pt-6 sm:grid-cols-3">
                 @foreach ([['Add income', 'Log your salary or any money you receive.', 'arrow-down-left'], ['Track expenses', 'Record what you spend as it happens.', 'receipt'], ['Set a budget', 'Give each category a monthly limit.', 'target']] as [$stepTitle, $stepText, $stepIcon])
                     <li class="flex gap-3 rounded-lg bg-slate-50 p-4">
-                        <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-brand-600 ring-1 ring-line"><x-icon :name="$stepIcon" class="size-4" /></span>
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface text-brand-600 dark:text-brand-400 ring-1 ring-line"><x-icon :name="$stepIcon" class="size-4" /></span>
                         <div>
                             <p class="text-sm font-semibold">{{ $loop->iteration }}. {{ $stepTitle }}</p>
                             <p class="mt-0.5 text-sm text-muted">{{ $stepText }}</p>
@@ -92,13 +92,13 @@
                 <x-card title="Quick actions">
                     <div class="grid grid-cols-3 gap-3 lg:grid-cols-1 xl:grid-cols-3">
                         <button type="button" data-dialog-open="transaction-modal" data-dialog-fill='{"title":"Add expense","fields":{"type":"expense"}}'
-                            class="group flex flex-col items-center gap-2 rounded-xl border border-line p-3 text-center text-xs font-medium text-ink transition-colors hover:border-red-200 hover:bg-red-50/50 lg:flex-row lg:text-left xl:flex-col xl:text-center">
-                            <span class="flex size-9 items-center justify-center rounded-lg bg-red-50 text-red-600"><x-icon name="arrow-up-right" class="size-4.5" /></span>
+                            class="group flex flex-col items-center gap-2 rounded-xl border border-line p-3 text-center text-xs font-medium text-ink transition-colors hover:border-red-200 dark:hover:border-red-500/30 hover:bg-red-50/50 dark:hover:bg-red-500/10 lg:flex-row lg:text-left xl:flex-col xl:text-center">
+                            <span class="flex size-9 items-center justify-center rounded-lg bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400"><x-icon name="arrow-up-right" class="size-4.5" /></span>
                             Add expense
                         </button>
                         <button type="button" data-dialog-open="transaction-modal" data-dialog-fill='{"title":"Add income","fields":{"type":"income"}}'
-                            class="group flex flex-col items-center gap-2 rounded-xl border border-line p-3 text-center text-xs font-medium text-ink transition-colors hover:border-brand-200 hover:bg-brand-50/50 lg:flex-row lg:text-left xl:flex-col xl:text-center">
-                            <span class="flex size-9 items-center justify-center rounded-lg bg-brand-50 text-brand-700"><x-icon name="arrow-down-left" class="size-4.5" /></span>
+                            class="group flex flex-col items-center gap-2 rounded-xl border border-line p-3 text-center text-xs font-medium text-ink transition-colors hover:border-brand-200 dark:hover:border-brand-500/30 hover:bg-brand-50/50 dark:hover:bg-brand-500/10 lg:flex-row lg:text-left xl:flex-col xl:text-center">
+                            <span class="flex size-9 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-400"><x-icon name="arrow-down-left" class="size-4.5" /></span>
                             Add income
                         </button>
                         <a href="{{ route('reports.index') }}"

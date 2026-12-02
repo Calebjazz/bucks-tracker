@@ -1,8 +1,8 @@
 {{-- One shared delete confirmation. Triggered by any element with data-confirm-delete="Item name". --}}
 <dialog id="confirm-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-text"
-    class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-line bg-white p-0 text-ink shadow-2xl shadow-slate-900/20">
+    class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl shadow-slate-900/20">
     <div class="flex gap-4 p-6">
-        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400">
             <x-icon name="alert-triangle" class="size-5" />
         </span>
         <div>

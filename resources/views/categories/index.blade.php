@@ -36,7 +36,7 @@
                             $items = $transactions->where('category', $category['slug']);
                             $editData = json_encode(['title' => 'Edit category', 'fields' => ['name' => $category['name'], 'type' => $category['type'], 'icon' => $category['icon']]]);
                         @endphp
-                        <li data-deletable class="group flex items-center gap-4 rounded-xl border border-line bg-white p-4 shadow-xs transition hover:border-slate-300 hover:shadow-sm">
+                        <li data-deletable class="group flex items-center gap-4 rounded-xl border border-line bg-surface p-4 shadow-xs transition hover:border-slate-300 hover:shadow-sm">
                             <x-category-icon :category="$category" size="lg" />
                             <div class="min-w-0 flex-1">
                                 <p class="truncate font-semibold text-ink">{{ $category['name'] }}</p>
@@ -57,7 +57,7 @@
 
                     <li>
                         <button type="button" data-dialog-open="category-modal" data-dialog-fill='{"title":"Add {{ $type }} category","fields":{"type":"{{ $type }}"}}'
-                            class="flex h-full min-h-20 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-4 text-sm font-medium text-muted transition-colors hover:border-brand-500 hover:bg-brand-50/40 hover:text-brand-700">
+                            class="flex h-full min-h-20 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-4 text-sm font-medium text-muted transition-colors hover:border-brand-500 hover:bg-brand-50/40 dark:hover:bg-brand-500/10 hover:text-brand-700 dark:hover:text-brand-400">
                             <x-icon name="plus" class="size-4" /> New {{ $type }} category
                         </button>
                     </li>
@@ -79,14 +79,14 @@
                     <legend class="mb-1.5 text-sm font-medium text-ink">Icon</legend>
                     <div class="grid grid-cols-6 gap-2 sm:grid-cols-9">
                         @foreach ($iconChoices as $icon)
-                            <label class="flex aspect-square cursor-pointer items-center justify-center rounded-lg border border-line text-slate-500 transition hover:border-slate-300 hover:text-ink has-checked:border-brand-600 has-checked:bg-brand-50 has-checked:text-brand-700 has-checked:ring-2 has-checked:ring-brand-600/20 has-focus-visible:outline-2 has-focus-visible:outline-brand-600 has-aria-invalid:border-red-300">
+                            <label class="flex aspect-square cursor-pointer items-center justify-center rounded-lg border border-line text-slate-500 transition hover:border-slate-300 hover:text-ink has-checked:border-brand-600 has-checked:bg-brand-50 dark:has-checked:bg-brand-500/10 has-checked:text-brand-700 dark:has-checked:text-brand-400 has-checked:ring-2 has-checked:ring-brand-600/20 has-focus-visible:outline-2 has-focus-visible:outline-brand-600 has-aria-invalid:border-red-300 dark:has-aria-invalid:border-red-500/40">
                                 <input type="radio" name="icon" value="{{ $icon }}" class="sr-only" required aria-describedby="icon-error" data-required-message="Pick an icon for this category." @checked($loop->first)>
                                 <x-icon :name="$icon" class="size-5" />
                                 <span class="sr-only">{{ str_replace('-', ' ', $icon) }}</span>
                             </label>
                         @endforeach
                     </div>
-                    <p id="icon-error" data-error class="mt-1.5 text-xs font-medium text-red-600" hidden></p>
+                    <p id="icon-error" data-error class="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400" hidden></p>
                 </fieldset>
             </div>
 

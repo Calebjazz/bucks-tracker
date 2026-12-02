@@ -5,7 +5,7 @@
 @props(['id', 'title', 'description' => null, 'width' => 'max-w-lg'])
 
 <dialog id="{{ $id }}" aria-labelledby="{{ $id }}-title"
-    {{ $attributes->class("m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] {$width} overflow-y-auto rounded-2xl border border-line bg-white p-0 text-ink shadow-2xl shadow-slate-900/20") }}>
+    {{ $attributes->class("m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] {$width} overflow-y-auto rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl shadow-slate-900/20") }}>
     <div class="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
         <div>
             <h2 id="{{ $id }}-title" data-dialog-title class="text-base font-semibold">{{ $title }}</h2>

@@ -19,7 +19,7 @@
 
     {{-- Confirmation state, shown after a successful submit --}}
     <div id="reset-sent" hidden class="text-center">
-        <span class="mx-auto flex size-14 items-center justify-center rounded-full bg-brand-50 text-brand-600 ring-8 ring-brand-50/50">
+        <span class="mx-auto flex size-14 items-center justify-center rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 ring-8 ring-brand-50/50 dark:ring-brand-500/10">
             <x-icon name="mail" class="size-6" />
         </span>
         <h1 class="mt-6 text-2xl font-semibold tracking-tight text-ink">Check your inbox</h1>
@@ -31,7 +31,7 @@
 
         <p class="mt-6 text-sm text-muted">
             Didn’t get the email? Check your spam folder or
-            <button type="button" onclick="showToast('A new reset link is on its way.')" class="font-semibold text-brand-700 hover:text-brand-800 hover:underline">resend it</button>.
+            <button type="button" onclick="showToast('A new reset link is on its way.')" class="font-semibold text-brand-700 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 hover:underline">resend it</button>.
         </p>
     </div>
 </x-layouts.guest>

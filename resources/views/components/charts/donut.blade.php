@@ -16,7 +16,7 @@
 <figure {{ $attributes->class('flex flex-col items-center gap-6 sm:flex-row lg:flex-col') }}>
     <div class="relative size-44 shrink-0">
         <svg viewBox="0 0 200 200" class="donut size-full -rotate-90" role="img" aria-label="{{ $label }}">
-            <circle cx="100" cy="100" r="{{ $radius }}" fill="none" stroke="#f1f5f9" stroke-width="22" />
+            <circle cx="100" cy="100" r="{{ $radius }}" fill="none" stroke="var(--color-slate-100)" stroke-width="22" />
             @foreach ($segments as $segment)
                 @php($length = $segment['value'] / $total * $circumference)
                 <circle class="donut-segment cursor-pointer focus:outline-none" cx="100" cy="100" r="{{ $radius }}" fill="none" tabindex="0"

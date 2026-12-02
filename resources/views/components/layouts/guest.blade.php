@@ -1,7 +1,7 @@
 {{-- Split-screen layout for the sign in, register and forgot password pages. --}}
 @props(['title'])
 
-<x-layouts.base :title="$title" class="bg-white">
+<x-layouts.base :title="$title" class="bg-surface">
     <div class="grid min-h-dvh lg:grid-cols-[1fr_1fr] xl:grid-cols-[1fr_1.1fr]">
         <div class="flex flex-col px-4 py-6 sm:px-8 lg:px-12">
             <a href="{{ route('home') }}" class="self-start" aria-label="BucksFlow home"><x-logo /></a>
@@ -24,7 +24,7 @@
                 <p class="mt-4 text-base leading-7 text-brand-100/80">Track income and expenses, set monthly budgets and get clear insights — all in one calm, focused workspace.</p>
             </div>
 
-            <div class="relative mt-10 max-w-md rounded-2xl bg-white p-5 shadow-2xl shadow-black/30">
+            <div class="relative mt-10 max-w-md rounded-2xl bg-surface p-5 shadow-2xl shadow-black/30">
                 <div class="flex items-center justify-between">
                     <p class="text-sm font-semibold text-ink">October budget</p>
                     <x-badge variant="warning" icon="alert-triangle">86% used</x-badge>

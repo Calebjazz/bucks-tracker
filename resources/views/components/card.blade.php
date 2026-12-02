@@ -5,7 +5,7 @@
 --}}
 @props(['title' => null, 'description' => null, 'padded' => true])
 
-<section {{ $attributes->class('flex flex-col rounded-xl border border-line bg-white shadow-xs') }}>
+<section {{ $attributes->class('flex flex-col rounded-xl border border-line bg-surface shadow-xs') }}>
     @if ($title)
         <header class="flex flex-wrap items-start justify-between gap-3 border-b border-line px-5 py-4">
             <div class="min-w-0">

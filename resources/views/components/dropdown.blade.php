@@ -14,7 +14,7 @@
     </button>
 
     <div data-dropdown-menu data-align="{{ $align }}" role="menu" hidden
-        class="fixed z-50 {{ $width }} rounded-xl border border-line bg-white p-1 shadow-lg shadow-slate-900/5">
+        class="fixed z-50 {{ $width }} rounded-xl border border-line bg-surface p-1 shadow-lg shadow-slate-900/5">
         {{ $slot }}
     </div>
 </div>
