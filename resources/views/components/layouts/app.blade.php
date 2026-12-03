@@ -14,6 +14,7 @@
     $mock = require resource_path('data/mock.php');
     $user = $mock['user'];
     $notifications = $mock['notifications'];
+    $unreadCount = collect($notifications)->where('unread', true)->count();
 
     $navigation = [
         ['label' => 'Overview', 'route' => 'dashboard', 'icon' => 'layout-dashboard'],
@@ -102,7 +103,7 @@
                 <label for="global-search" class="sr-only">Search transactions</label>
                 <div class="relative">
                     <x-icon name="search" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
-                    <input id="global-search" type="search" name="search" value="{{ request('search') }}" placeholder="Search transactions…"
+                    <input id="global-search" type="search" name="search" value="{{ is_string(request('search')) ? request('search') : '' }}" placeholder="Search transactions…"
                         class="h-9 w-full rounded-lg border border-line bg-slate-50 pr-3 pl-9 text-sm placeholder:text-slate-400 hover:border-slate-300 focus:border-brand-600 focus:bg-surface focus:ring-3 focus:ring-brand-600/15 focus:outline-none">
                 </div>
             </form>
@@ -114,14 +115,18 @@
                 </p>
 
                 <x-dropdown width="w-80">
-                    <x-slot:trigger class="relative size-9 text-slate-500 hover:bg-slate-100 hover:text-ink" aria-label="Notifications, 2 unread">
+                    <x-slot:trigger class="relative size-9 text-slate-500 hover:bg-slate-100 hover:text-ink" data-notifications-trigger :aria-label="$unreadCount ? 'Notifications, '.$unreadCount.' unread' : 'Notifications'">
                         <x-icon name="bell" class="size-5" />
-                        <span class="absolute top-2 right-2 size-2 rounded-full bg-red-500 ring-2 ring-surface"></span>
+                        @if ($unreadCount)
+                            <span data-unread-badge class="absolute top-2 right-2 size-2 rounded-full bg-red-500 ring-2 ring-surface"></span>
+                        @endif
                     </x-slot:trigger>
 
                     <div class="flex items-center justify-between px-2.5 pt-1.5 pb-2">
                         <p class="text-sm font-semibold">Notifications</p>
-                        <button type="button" role="menuitem" class="rounded text-xs font-medium text-brand-700 dark:text-brand-400 hover:underline">Mark all as read</button>
+                        {{-- Later: a POST to a route that marks them read in the database. --}}
+                        <button type="button" role="menuitem" data-mark-all-read @disabled(! $unreadCount)
+                            class="rounded text-xs font-medium text-brand-700 dark:text-brand-400 hover:underline disabled:text-muted disabled:no-underline">Mark all as read</button>
                     </div>
                     @foreach ($notifications as $notification)
                         <a href="{{ route('budgets.index') }}" role="menuitem" class="flex gap-3 rounded-lg px-2.5 py-2.5 hover:bg-slate-50 focus:bg-slate-50 focus:outline-none">
@@ -138,7 +143,7 @@
                                 <span class="mt-0.5 block text-xs text-muted">{{ $notification['time'] }}</span>
                             </span>
                             @if ($notification['unread'])
-                                <span class="mt-1.5 size-2 shrink-0 rounded-full bg-brand-600"><span class="sr-only">Unread</span></span>
+                                <span data-unread-dot class="mt-1.5 size-2 shrink-0 rounded-full bg-brand-600"><span class="sr-only">Unread</span></span>
                             @endif
                         </a>
                     @endforeach

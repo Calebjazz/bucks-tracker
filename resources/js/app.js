@@ -312,6 +312,26 @@ function openDialog(id, trigger) {
 
 let pendingDelete = null;
 
+/*
+ * A click on the dark backdrop closes the dialog. Remember where the press started, so selecting
+ * text in an input and releasing outside, or dragging the dialog's scrollbar, does not close it.
+ */
+let pressStartedOnBackdrop = false;
+
+function isOnBackdrop(event) {
+    if (!(event.target instanceof HTMLDialogElement)) {
+        return false;
+    }
+
+    const rect = event.target.getBoundingClientRect();
+
+    return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+}
+
+document.addEventListener('pointerdown', (event) => {
+    pressStartedOnBackdrop = isOnBackdrop(event);
+});
+
 document.addEventListener('click', (event) => {
     const opener = event.target.closest('[data-dialog-open]');
 
@@ -323,10 +343,11 @@ document.addEventListener('click', (event) => {
         event.target.closest('dialog')?.close();
     }
 
-    /* Clicking the dark backdrop closes the dialog. */
-    if (event.target instanceof HTMLDialogElement) {
+    if (pressStartedOnBackdrop && isOnBackdrop(event)) {
         event.target.close();
     }
+
+    pressStartedOnBackdrop = false;
 
     const deleteTrigger = event.target.closest('[data-confirm-delete]');
 
@@ -437,8 +458,10 @@ document.addEventListener('keydown', (event) => {
         event.preventDefault();
         const items = menuItems(menu);
         const index = items.indexOf(document.activeElement);
-        const next = event.key === 'ArrowDown' ? index + 1 : index - 1;
-        items.at(next % items.length)?.focus();
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        /* With nothing focused yet, Down goes to the first item and Up to the last. */
+        const next = index === -1 ? (step === 1 ? 0 : items.length - 1) : (index + step + items.length) % items.length;
+        items[next]?.focus();
     }
 });
 
@@ -484,11 +507,31 @@ document.addEventListener('click', (event) => {
     }
 
     const toggle = event.target.closest('[data-toggle]');
+    const toggleTarget = toggle && document.getElementById(toggle.dataset.toggle);
 
-    if (toggle) {
-        const target = document.getElementById(toggle.dataset.toggle);
-        target.hidden = !target.hidden;
-        toggle.setAttribute('aria-expanded', String(!target.hidden));
+    if (toggleTarget) {
+        toggleTarget.hidden = !toggleTarget.hidden;
+        toggle.setAttribute('aria-expanded', String(!toggleTarget.hidden));
+    }
+
+    /* Following a link inside a toggled menu (e.g. the landing page's mobile nav) closes it. */
+    const toggledMenuLink = event.target.closest('a');
+
+    if (toggledMenuLink) {
+        const menu = toggledMenuLink.closest('[id]');
+        const menuToggle = menu && document.querySelector(`[data-toggle="${menu.id}"]`);
+
+        if (menuToggle) {
+            menu.hidden = true;
+            menuToggle.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    /* Demo only: a controller will mark notifications as read in the database. */
+    if (event.target.closest('[data-mark-all-read]')) {
+        document.querySelectorAll('[data-unread-dot], [data-unread-badge]').forEach((element) => element.remove());
+        document.querySelector('[data-notifications-trigger]')?.setAttribute('aria-label', 'Notifications');
+        event.target.closest('[data-mark-all-read]').disabled = true;
     }
 
     const passwordToggle = event.target.closest('[data-password-toggle]');
@@ -513,14 +556,22 @@ document.addEventListener('keydown', (event) => {
 /* Report export                                                              */
 /* -------------------------------------------------------------------------- */
 
+/*
+ * A cell can carry data-csv-value with the raw number (e.g. -135000), so spreadsheets read
+ * amounts as numbers instead of text like "−135,000".
+ */
 function tableToCsv(table) {
     return [...table.querySelectorAll('tr')]
         .map((row) =>
             [...row.querySelectorAll('th, td')]
-                .map((cell) => `"${cell.textContent.trim().replace(/\s+/g, ' ').replace(/"/g, '""')}"`)
+                .map((cell) => {
+                    const value = cell.dataset.csvValue ?? cell.textContent.trim().replace(/\s+/g, ' ');
+
+                    return `"${value.replace(/"/g, '""')}"`;
+                })
                 .join(','),
         )
-        .join('\n');
+        .join('\r\n');
 }
 
 document.addEventListener('click', (event) => {
@@ -534,11 +585,20 @@ document.addEventListener('click', (event) => {
 
     setTimeout(() => {
         const table = document.querySelector(button.dataset.export);
+
+        if (!table) {
+            setLoading(button, false);
+            showToast('There is no report to export.', 'error');
+
+            return;
+        }
+
+        /* The BOM (﻿) tells Excel the file is UTF-8, so names like "Café" stay readable. */
         const link = document.createElement('a');
-        link.href = URL.createObjectURL(new Blob([tableToCsv(table)], { type: 'text/csv' }));
+        link.href = URL.createObjectURL(new Blob(['﻿', tableToCsv(table)], { type: 'text/csv;charset=utf-8' }));
         link.download = button.dataset.filename ?? 'report.csv';
         link.click();
-        URL.revokeObjectURL(link.href);
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 
         button.innerHTML = `${CHECK}<span>Report downloaded</span>`;
         showToast('Your report was exported as a CSV file.');
