@@ -11,19 +11,22 @@
 @php
     $mock = require resource_path('data/mock.php');
     $categories = $mock['categories'];
-    $type = $type ?? (request('type') ?: null);
-    $state = request('state');
+    /* Only plain text values: ?search[]=x would otherwise crash the page. */
+    $query = fn (string $key): ?string => is_string(request($key)) && request($key) !== '' ? request($key) : null;
+
+    $type = $type ?? (in_array($query('type'), ['income', 'expense'], true) ? $query('type') : null);
+    $state = $query('state');
 
     $filters = [
-        'search' => trim((string) request('search')),
-        'category' => request('category'),
-        'from' => request('from'),
-        'to' => request('to'),
+        'search' => trim((string) $query('search')),
+        'category' => $query('category'),
+        'from' => $query('from'),
+        'to' => $query('to'),
     ];
 
     $filtered = collect($state === 'empty' ? [] : $mock['transactions'])
         ->when($type, fn ($items) => $items->where('type', $type))
-        ->when($filters['search'], fn ($items, $search) => $items->filter(fn ($item) => str_contains(strtolower($item['description']), strtolower($search))))
+        ->when($filters['search'], fn ($items, $search) => $items->filter(fn ($item) => Str::contains($item['description'], $search, ignoreCase: true)))
         ->when($filters['category'], fn ($items, $category) => $items->where('category', $category))
         ->when($filters['from'], fn ($items, $from) => $items->filter(fn ($item) => $item['date']->toDateString() >= $from))
         ->when($filters['to'], fn ($items, $to) => $items->filter(fn ($item) => $item['date']->toDateString() <= $to))
@@ -32,9 +35,9 @@
     $perPage = 10;
     $total = $filtered->count();
     $lastPage = max(1, (int) ceil($total / $perPage));
-    $page = min(max(1, (int) request('page', 1)), $lastPage);
+    $page = min(max(1, (int) $query('page')), $lastPage);
     $rows = $filtered->forPage($page, $perPage);
-    $hasFilters = collect($filters)->filter()->isNotEmpty() || (request()->routeIs('transactions.index') && filled(request('type')));
+    $hasFilters = collect($filters)->filter()->isNotEmpty() || (request()->routeIs('transactions.index') && $type !== null);
 
     $pageTitle = match ($type) {
         'income' => 'Income',
