@@ -15,7 +15,7 @@
         'last-6-months' => 'Last 6 months',
         'this-year' => 'This year',
     ];
-    $range = array_key_exists(request('range'), $ranges) ? request('range') : 'this-month';
+    $range = is_string(request('range')) && array_key_exists(request('range'), $ranges) ? request('range') : 'this-month';
 
     $breakdown = collect($mock['spending'])->map(fn (int $amount, string $slug): array => [
         'category' => $categories[$slug],
@@ -104,8 +104,9 @@
                                 <x-badge :variant="$isIncome ? 'success' : 'danger'">{{ $isIncome ? 'Income' : 'Expense' }}</x-badge>
                             </td>
                             <td class="px-5 py-3 text-right text-muted tabular-nums">{{ $row['count'] }}</td>
-                            <td class="hidden px-5 py-3 text-right text-muted tabular-nums md:table-cell">{{ number_format($row['average']) }}</td>
-                            <td @class(['px-5 py-3 text-right font-semibold tabular-nums', 'text-brand-700 dark:text-brand-400' => $isIncome, 'text-red-600 dark:text-red-400' => ! $isIncome])>{{ $isIncome ? '+' : '−' }}{{ number_format($row['total']) }}</td>
+                            <td class="hidden px-5 py-3 text-right text-muted tabular-nums md:table-cell" data-csv-value="{{ $row['average'] }}">{{ number_format($row['average']) }}</td>
+                            <td @class(['px-5 py-3 text-right font-semibold tabular-nums', 'text-brand-700 dark:text-brand-400' => $isIncome, 'text-red-600 dark:text-red-400' => ! $isIncome])
+                                data-csv-value="{{ $isIncome ? $row['total'] : -$row['total'] }}">{{ $isIncome ? '+' : '−' }}{{ number_format($row['total']) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -115,7 +116,8 @@
                         <td class="hidden sm:table-cell"></td>
                         <td class="px-5 py-3 text-right tabular-nums">{{ $rows->sum('count') }}</td>
                         <td class="hidden md:table-cell"></td>
-                        <td class="px-5 py-3 text-right text-brand-700 dark:text-brand-400 tabular-nums">+{{ number_format($summary['net']) }}</td>
+                        <td @class(['px-5 py-3 text-right tabular-nums', 'text-brand-700 dark:text-brand-400' => $summary['net'] >= 0, 'text-red-600 dark:text-red-400' => $summary['net'] < 0])
+                            data-csv-value="{{ $summary['net'] }}">{{ $summary['net'] >= 0 ? '+' : '−' }}{{ number_format(abs($summary['net'])) }}</td>
                     </tr>
                 </tfoot>
             </table>
