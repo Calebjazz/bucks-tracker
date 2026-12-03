@@ -8,7 +8,7 @@
     $summary = $mock['summary'];
     $budgets = collect(request('state') === 'empty' ? [] : $mock['budgets']);
     $alerts = $budgets->whereIn('status', ['exceeded', 'warning'])->sortByDesc('percent');
-    $dailyAllowance = (int) floor($summary['budget_remaining'] / max(1, $mock['period']['days_left']));
+    $dailyAllowance = (int) floor(max(0, $summary['budget_remaining']) / max(1, $mock['period']['days_left']));
 @endphp
 
 <x-layouts.app title="Budgets" description="Set monthly limits per category and stay ahead of overspending.">

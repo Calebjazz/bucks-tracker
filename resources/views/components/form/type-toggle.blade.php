@@ -4,6 +4,11 @@
 --}}
 @props(['name' => 'type', 'checked' => 'expense', 'label' => 'Type'])
 
+@php
+    /* After a failed submit Laravel refills the choice the user made, like old() in the other inputs. */
+    $checked = old($name, $checked);
+@endphp
+
 <fieldset class="flex flex-col gap-1.5">
     <legend class="mb-1.5 text-sm font-medium text-ink">{{ $label }}</legend>
 

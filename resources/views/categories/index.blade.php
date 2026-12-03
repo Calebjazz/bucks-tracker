@@ -50,7 +50,8 @@
                                     <x-icon name="more-horizontal" class="size-4" />
                                 </x-slot:trigger>
                                 <x-dropdown-item icon="pencil" data-dialog-open="category-modal" :data-dialog-fill="$editData">Edit</x-dropdown-item>
-                                <x-dropdown-item icon="trash" danger :data-confirm-delete="$category['name']" data-confirm-note="Its {{ $items->count() }} transactions will be moved to “Uncategorised”.">Delete</x-dropdown-item>
+                                <x-dropdown-item icon="trash" danger :data-confirm-delete="$category['name']"
+                                    :data-confirm-note="$items->isNotEmpty() ? 'Its '.$items->count().' '.Str::plural('transaction', $items->count()).' will be moved to “Uncategorised”.' : null">Delete</x-dropdown-item>
                             </x-dropdown>
                         </li>
                     @endforeach
