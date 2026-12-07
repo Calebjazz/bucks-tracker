@@ -61,11 +61,11 @@ test('a user cannot have two budgets for the same category and period', function
     Budget::factory()->for($budget->user)->for($budget->category)->create(['period' => $budget->period]);
 })->throws(QueryException::class);
 
-test('the database seeder fills every table', function () {
+test('the database seeder does not insert sample records', function () {
     $this->seed();
 
-    expect(User::count())->toBe(1)
-        ->and(Category::count())->toBe(6)
-        ->and(Transaction::count())->toBe(30)
-        ->and(Budget::count())->toBe(4);
+    expect(User::count())->toBe(0)
+        ->and(Category::count())->toBe(0)
+        ->and(Transaction::count())->toBe(0)
+        ->and(Budget::count())->toBe(0);
 });

@@ -10,12 +10,9 @@
  *   data-sidebar-open / -close toggles the mobile sidebar
  *   data-toggle="id"           shows / hides the element with that id
  *   data-password-toggle       shows / hides the password next to it
- *   data-demo-form             validates a form in the browser and fakes a successful submit
  *   data-export="#table"       downloads that table as a CSV file
  *   data-tooltip="text"        shows a tooltip on hover / focus (used by the charts)
  *   data-theme-option          a radio (value system / light / dark) that switches and remembers the theme
- *
- * When the Laravel backend exists, remove data-demo-form from a form so it submits to the server.
  */
 
 const SPINNER =
@@ -75,76 +72,6 @@ function setLoading(button, loading, text = 'Saving…') {
     button.innerHTML = button.dataset.originalHtml ?? button.innerHTML;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Form validation (client-side preview of Laravel's validation errors)       */
-/* -------------------------------------------------------------------------- */
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function fieldLabel(field) {
-    return field.dataset.label ?? field.labels?.[0]?.textContent.trim() ?? 'This field';
-}
-
-function errorElement(field) {
-    const key = field.type === 'radio' ? field.name : field.id || field.name;
-
-    return document.getElementById(`${key}-error`);
-}
-
-function validationMessage(field) {
-    const validity = field.validity;
-    const isBlank = field.required && !validity.badInput && !field.value.trim();
-
-    if (validity.valueMissing || isBlank) {
-        return field.dataset.requiredMessage ?? `${fieldLabel(field)} is required.`;
-    }
-
-    if (field.type === 'email' && field.value && (validity.typeMismatch || !EMAIL_PATTERN.test(field.value))) {
-        return 'Enter a valid email address, like name@example.com.';
-    }
-
-    if (field.dataset.match && field.value) {
-        const other = field.form.elements.namedItem(field.dataset.match);
-
-        if (other && other.value !== field.value) {
-            return field.dataset.matchMessage ?? 'The passwords do not match.';
-        }
-    }
-
-    if (validity.valid) {
-        return '';
-    }
-
-    if (validity.tooShort) {
-        return `Use at least ${field.minLength} characters.`;
-    }
-
-    if (validity.rangeUnderflow) {
-        return `Enter an amount of at least ${Number(field.min).toLocaleString()}.`;
-    }
-
-    if (validity.badInput) {
-        return 'Enter a valid number.';
-    }
-
-    return field.validationMessage;
-}
-
-function setError(field, message) {
-    const fields = field.type === 'radio' ? field.form.querySelectorAll(`[name="${field.name}"]`) : [field];
-
-    fields.forEach((input) =>
-        message ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid'),
-    );
-
-    const element = errorElement(field);
-
-    if (element) {
-        element.textContent = message;
-        element.hidden = !message;
-    }
-}
-
 function clearErrors(form) {
     form.querySelectorAll('[aria-invalid]').forEach((field) => field.removeAttribute('aria-invalid'));
     form.querySelectorAll('[data-error]').forEach((element) => {
@@ -152,89 +79,6 @@ function clearErrors(form) {
         element.hidden = true;
     });
 }
-
-function afterSubmit(form) {
-    const { redirect, toast, reveal, hide } = form.dataset;
-
-    if (redirect) {
-        window.location.href = redirect;
-
-        return;
-    }
-
-    form.closest('dialog')?.close();
-
-    if (reveal) {
-        document.querySelectorAll('[data-echo]').forEach((element) => {
-            element.textContent = form.elements.namedItem(element.dataset.echo)?.value ?? '';
-        });
-        document.querySelector(hide)?.setAttribute('hidden', '');
-        document.querySelector(reveal)?.removeAttribute('hidden');
-    }
-
-    if ('resetOnSuccess' in form.dataset) {
-        form.reset();
-    }
-
-    if (toast) {
-        showToast(toast);
-    }
-}
-
-document.addEventListener('submit', (event) => {
-    const form = event.target.closest('form[data-demo-form]');
-
-    if (!form) {
-        return;
-    }
-
-    event.preventDefault();
-
-    let firstInvalid = null;
-
-    for (const field of form.elements) {
-        if (!field.willValidate) {
-            continue;
-        }
-
-        const message = validationMessage(field);
-        setError(field, message);
-        firstInvalid ??= message ? field : null;
-    }
-
-    if (firstInvalid) {
-        firstInvalid.focus();
-
-        return;
-    }
-
-    const button = event.submitter ?? form.querySelector('[type="submit"]');
-    setLoading(button, true);
-
-    setTimeout(() => {
-        setLoading(button, false);
-        afterSubmit(form);
-    }, 900);
-});
-
-['input', 'change'].forEach((type) =>
-    document.addEventListener(type, (event) => {
-        const field = event.target;
-
-        if (!field.form?.matches('[data-demo-form]')) {
-            return;
-        }
-
-        if (field.getAttribute('aria-invalid') === 'true') {
-            setError(field, validationMessage(field));
-        }
-
-        /* Changing a password can fix the mismatch error shown on its confirmation field. */
-        field.form
-            .querySelectorAll(`[data-match="${field.name}"][aria-invalid="true"]`)
-            .forEach((confirmation) => setError(confirmation, validationMessage(confirmation)));
-    }),
-);
 
 /* Show only the categories that match the selected transaction type. */
 function syncCategoryOptions(form) {

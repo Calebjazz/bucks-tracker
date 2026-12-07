@@ -1,10 +1,5 @@
 {{-- Public marketing page for BucksFlow. --}}
 @php
-    $mock = require resource_path('data/mock.php');
-    $summary = $mock['summary'];
-    $categories = $mock['categories'];
-    $recent = array_slice($mock['transactions'], 0, 4);
-
     $navLinks = ['Features' => '#features', 'How it works' => '#how-it-works', 'Benefits' => '#benefits'];
 
     $features = [
@@ -22,7 +17,7 @@
 
     $benefits = [
         ['icon' => 'eye', 'title' => 'See the full picture', 'text' => 'Balance, income, spending and budgets on a single screen — no spreadsheets to maintain.'],
-        ['icon' => 'piggy-bank', 'title' => 'Save more each month', 'text' => 'Small leaks become obvious. Users typically cut 10–15% of discretionary spending in their first three months.'],
+        ['icon' => 'piggy-bank', 'title' => 'Save more each month', 'text' => 'Small spending patterns become easier to spot when your income and expenses are organised.'],
         ['icon' => 'shield-check', 'title' => 'Private by design', 'text' => 'Your data stays yours. We never sell it and never need access to your bank account.'],
         ['icon' => 'smartphone', 'title' => 'Works on every device', 'text' => 'A fast, responsive web app that feels at home on your phone, tablet or laptop.'],
     ];
@@ -91,7 +86,7 @@
                     </ul>
                 </div>
 
-                {{-- Hero visual: a live preview of the dashboard --}}
+                {{-- Illustrative dashboard preview without sample financial data. --}}
                 <div class="relative">
                     <div class="overflow-hidden rounded-2xl border border-line bg-canvas shadow-2xl shadow-slate-900/10">
                         <div class="flex items-center gap-2 border-b border-line bg-surface px-4 py-3" aria-hidden="true">
@@ -100,31 +95,9 @@
                             <span class="size-2.5 rounded-full bg-slate-200"></span>
                             <span class="ml-3 rounded-md bg-slate-100 px-3 py-1 text-[11px] text-slate-500">app.bucksflow.co.tz/dashboard</span>
                         </div>
-                        <div class="flex flex-col gap-4 p-4 sm:p-5">
-                            <div class="grid grid-cols-3 gap-3">
-                                @foreach ([['Balance', $summary['balance'], 'text-ink'], ['Income', $summary['income'], 'text-brand-700 dark:text-brand-400'], ['Expenses', $summary['expenses'], 'text-red-600 dark:text-red-400']] as [$label, $amount, $color])
-                                    <div class="rounded-xl border border-line bg-surface p-3 sm:p-4">
-                                        <p class="text-[11px] font-medium text-muted sm:text-xs">{{ $label }}</p>
-                                        <p class="mt-1 text-sm font-semibold tabular-nums sm:text-base {{ $color }}">{{ number_format($amount / 1_000_000, 2) }}M</p>
-                                    </div>
-                                @endforeach
-                            </div>
-                            <div class="rounded-xl border border-line bg-surface p-4">
-                                <p class="mb-3 text-sm font-semibold">Income vs. expenses</p>
-                                <x-charts.bar :data="$mock['months']" height="h-36 sm:h-44" />
-                            </div>
+                        <div class="p-5 sm:p-8">
+                            <x-empty-state icon="wallet" title="Your finances, in one place" description="Your personal dashboard will display your own transactions and budgets here." />
                         </div>
-                    </div>
-
-                    <div class="absolute -bottom-16 -left-4 hidden w-64 rounded-xl border border-line bg-surface p-4 shadow-xl shadow-slate-900/10 sm:block lg:-left-10">
-                        <div class="flex items-center gap-3">
-                            <span class="flex size-9 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400"><x-icon name="alert-triangle" class="size-4" /></span>
-                            <div>
-                                <p class="text-sm font-semibold">Rent &amp; Housing</p>
-                                <p class="text-xs text-muted">95% of budget used</p>
-                            </div>
-                        </div>
-                        <x-progress :value="95" :max="100" status="warning" label="Rent and housing budget used" class="mt-3" />
                     </div>
                 </div>
             </div>
@@ -184,50 +157,6 @@
             </div>
         </section>
 
-        {{-- Dashboard preview --}}
-        <section class="bg-slate-900 dark:border-y dark:border-line py-20 sm:py-24" aria-labelledby="preview-heading">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="mx-auto max-w-2xl text-center">
-                    <p class="text-sm font-semibold text-brand-400">Dashboard preview</p>
-                    <h2 id="preview-heading" class="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Your whole month, on one screen</h2>
-                    <p class="mt-4 text-lg text-slate-400">See your summary, latest transactions and spending breakdown the moment you sign in.</p>
-                </div>
-
-                <div class="mt-12 rounded-2xl bg-white/5 p-2 ring-1 ring-white/10 sm:p-3">
-                    <div class="grid gap-4 rounded-xl bg-canvas p-4 sm:p-6 lg:grid-cols-5">
-                        <div class="grid grid-cols-2 gap-4 lg:col-span-5 lg:grid-cols-4">
-                            <x-stat-card label="Total balance" icon="wallet" :amount="$summary['balance']" :change="$summary['balance_change']" />
-                            <x-stat-card label="Income" icon="arrow-down-left" :amount="$summary['income']" :change="$summary['income_change']" />
-                            <x-stat-card label="Expenses" icon="arrow-up-right" :amount="$summary['expenses']" :change="$summary['expenses_change']" :good-when-up="false" />
-                            <x-stat-card label="Budget left" icon="target" :amount="$summary['budget_remaining']">
-                                <x-progress :value="$summary['budget_spent']" :max="$summary['budget_total']" :status="$summary['budget_status']" label="Monthly budget used" class="mt-3" />
-                            </x-stat-card>
-                        </div>
-
-                        <x-card title="Recent transactions" :padded="false" class="lg:col-span-3">
-                            <ul class="divide-y divide-line">
-                                @foreach ($recent as $transaction)
-                                    @php($isIncome = $transaction['type'] === 'income')
-                                    <li class="flex items-center gap-3 px-5 py-3.5">
-                                        <x-category-icon :category="$categories[$transaction['category']]" size="sm" />
-                                        <div class="min-w-0 flex-1">
-                                            <p class="truncate text-sm font-medium">{{ $transaction['description'] }}</p>
-                                            <p class="text-xs text-muted">{{ $categories[$transaction['category']]['name'] }} · {{ $transaction['date']->format('M j') }}</p>
-                                        </div>
-                                        <x-money :amount="$transaction['amount']" signed :type="$transaction['type']" @class(['text-sm font-semibold', 'text-brand-700 dark:text-brand-400' => $isIncome, 'text-red-600 dark:text-red-400' => ! $isIncome]) />
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </x-card>
-
-                        <x-card title="Spending by category" class="lg:col-span-2">
-                            <x-charts.donut :segments="$mock['donut']" />
-                        </x-card>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         {{-- Benefits --}}
         <section id="benefits" class="scroll-mt-16 py-20 sm:py-24">
             <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:px-8">
@@ -236,13 +165,9 @@
                     <h2 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Spend with confidence, save without stress.</h2>
                     <p class="mt-4 text-lg text-muted">BucksFlow turns scattered receipts and mobile money messages into a clear plan you can actually follow.</p>
                     <dl class="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-8">
-                        <div>
-                            <dt class="text-sm text-muted">Average monthly savings</dt>
-                            <dd class="mt-1 text-2xl font-semibold tracking-tight">+18%</dd>
-                        </div>
-                        <div>
-                            <dt class="text-sm text-muted">Time to log an expense</dt>
-                            <dd class="mt-1 text-2xl font-semibold tracking-tight">&lt; 10 sec</dd>
+                        <div class="col-span-2">
+                            <dt class="text-sm text-muted">Built for personal finance</dt>
+                            <dd class="mt-1 text-base font-semibold">Track income, spending and budgets in one workspace.</dd>
                         </div>
                     </dl>
                 </div>
@@ -266,7 +191,7 @@
             <div class="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-brand-700 px-6 py-16 text-center sm:px-12 sm:py-20">
                 <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgb(255_255_255/0.14),transparent_60%)]" aria-hidden="true"></div>
                 <h2 class="relative text-3xl font-semibold tracking-tight text-white sm:text-4xl">Your finances, clearer than ever.</h2>
-                <p class="relative mx-auto mt-4 max-w-xl text-lg text-brand-100">Join thousands of people who finally know where their money goes. Free to start, ready in minutes.</p>
+                <p class="relative mx-auto mt-4 max-w-xl text-lg text-brand-100">Get started organising your income, expenses and budgets in one place.</p>
                 <div class="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                     <a href="{{ route('register') }}" class="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 text-base font-semibold text-brand-800 shadow-sm transition-colors hover:bg-brand-50 focus-visible:outline-white">
                         Get started <x-icon name="arrow-right" class="size-4" />

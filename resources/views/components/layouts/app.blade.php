@@ -11,10 +11,9 @@
 @props(['title', 'description' => null])
 
 @php
-    $mock = require resource_path('data/mock.php');
-    $user = $mock['user'];
-    $notifications = $mock['notifications'];
-    $unreadCount = collect($notifications)->where('unread', true)->count();
+    $user = auth()->user();
+    $notifications = [];
+    $unreadCount = 0;
 
     $navigation = [
         ['label' => 'Overview', 'route' => 'dashboard', 'icon' => 'layout-dashboard'],
@@ -79,10 +78,10 @@
 
         <div class="border-t border-line p-3">
             <div class="flex items-center gap-3 rounded-lg p-2">
-                <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 dark:bg-brand-500/15 text-sm font-semibold text-brand-800 dark:text-brand-300">{{ $user['initials'] }}</span>
+                <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 dark:bg-brand-500/15 text-sm font-semibold text-brand-800 dark:text-brand-300"><x-icon name="user" class="size-4" /></span>
                 <div class="min-w-0 flex-1">
-                    <p class="truncate text-sm font-semibold text-ink">{{ $user['name'] }}</p>
-                    <p class="truncate text-xs text-muted">{{ $user['email'] }}</p>
+                    <p class="truncate text-sm font-semibold text-ink">{{ $user?->name ?? 'Guest' }}</p>
+                    <p class="truncate text-xs text-muted">{{ $user?->email ?? 'Sign in to access your account' }}</p>
                 </div>
                 <a href="{{ route('login') }}" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-ink" aria-label="Sign out" title="Sign out">
                     <x-icon name="log-out" class="size-4" />
@@ -128,7 +127,7 @@
                         <button type="button" role="menuitem" data-mark-all-read @disabled(! $unreadCount)
                             class="rounded text-xs font-medium text-brand-700 dark:text-brand-400 hover:underline disabled:text-muted disabled:no-underline">Mark all as read</button>
                     </div>
-                    @foreach ($notifications as $notification)
+                    @forelse ($notifications as $notification)
                         <a href="{{ route('budgets.index') }}" role="menuitem" class="flex gap-3 rounded-lg px-2.5 py-2.5 hover:bg-slate-50 focus:bg-slate-50 focus:outline-none">
                             <span @class([
                                 'flex size-8 shrink-0 items-center justify-center rounded-full',
@@ -146,21 +145,23 @@
                                 <span data-unread-dot class="mt-1.5 size-2 shrink-0 rounded-full bg-brand-600"><span class="sr-only">Unread</span></span>
                             @endif
                         </a>
-                    @endforeach
+                    @empty
+                        <p class="px-2.5 py-3 text-sm text-muted">No notifications.</p>
+                    @endforelse
                 </x-dropdown>
 
                 <span class="hidden h-6 w-px bg-line sm:block"></span>
 
                 <x-dropdown width="w-56">
                     <x-slot:trigger class="gap-2 p-1 hover:bg-slate-100 sm:pr-2" aria-label="Open profile menu">
-                        <span class="flex size-8 items-center justify-center rounded-full bg-brand-100 dark:bg-brand-500/15 text-xs font-semibold text-brand-800 dark:text-brand-300">{{ $user['initials'] }}</span>
-                        <span class="hidden text-sm font-medium text-ink md:block">{{ $user['name'] }}</span>
+                        <span class="flex size-8 items-center justify-center rounded-full bg-brand-100 dark:bg-brand-500/15 text-xs font-semibold text-brand-800 dark:text-brand-300"><x-icon name="user" class="size-4" /></span>
+                        <span class="hidden text-sm font-medium text-ink md:block">{{ $user?->name ?? 'Guest' }}</span>
                         <x-icon name="chevron-down" class="hidden size-4 text-slate-400 md:block" />
                     </x-slot:trigger>
 
                     <div class="border-b border-line px-2.5 pt-1.5 pb-2.5">
-                        <p class="text-sm font-semibold">{{ $user['name'] }}</p>
-                        <p class="truncate text-xs text-muted">{{ $user['email'] }}</p>
+                        <p class="text-sm font-semibold">{{ $user?->name ?? 'Guest' }}</p>
+                        <p class="truncate text-xs text-muted">{{ $user?->email ?? 'Sign in to access your account' }}</p>
                     </div>
                     <div class="pt-1">
                         <x-dropdown-item icon="user" :href="route('settings')">Your profile</x-dropdown-item>
