@@ -83,9 +83,12 @@
                     <p class="truncate text-sm font-semibold text-ink">{{ $user?->name ?? 'Guest' }}</p>
                     <p class="truncate text-xs text-muted">{{ $user?->email ?? 'Sign in to access your account' }}</p>
                 </div>
-                <a href="{{ route('login') }}" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-ink" aria-label="Sign out" title="Sign out">
-                    <x-icon name="log-out" class="size-4" />
-                </a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-ink" aria-label="Sign out" title="Sign out">
+                        <x-icon name="log-out" class="size-4" />
+                    </button>
+                </form>
             </div>
         </div>
     </aside>
@@ -166,7 +169,10 @@
                     <div class="pt-1">
                         <x-dropdown-item icon="user" :href="route('settings')">Your profile</x-dropdown-item>
                         <x-dropdown-item icon="settings" :href="route('settings')">Settings</x-dropdown-item>
-                        <x-dropdown-item icon="log-out" :href="route('login')">Sign out</x-dropdown-item>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <x-dropdown-item icon="log-out" type="submit">Sign out</x-dropdown-item>
+                        </form>
                     </div>
                 </x-dropdown>
             </div>

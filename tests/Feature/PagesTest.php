@@ -1,12 +1,19 @@
 <?php
 
-test('every page renders', function (string $url) {
+use App\Models\User;
+
+test('public and authentication pages render', function (string $url) {
     $this->get($url)->assertOk();
 })->with([
     '/',
     '/login',
     '/register',
     '/forgot-password',
+]);
+
+test('authenticated pages require sign in', function (string $url) {
+    $this->get($url)->assertRedirectToRoute('login');
+})->with([
     '/dashboard',
     '/transactions',
     '/income',
@@ -18,6 +25,8 @@ test('every page renders', function (string $url) {
 ]);
 
 test('pages ignore malformed query strings instead of crashing', function (string $url) {
+    $this->actingAs(User::factory()->make());
+
     $this->get($url)->assertOk();
 })->with([
     '/transactions?search[]=rent',
@@ -28,6 +37,8 @@ test('pages ignore malformed query strings instead of crashing', function (strin
 ]);
 
 test('transactions only accept income or expense as the type filter', function () {
+    $this->actingAs(User::factory()->make());
+
     $this->get('/transactions?type=banana')
         ->assertOk()
         ->assertSee('Transactions')
@@ -35,6 +46,8 @@ test('transactions only accept income or expense as the type filter', function (
 });
 
 test('transaction pages do not show sample transactions', function () {
+    $this->actingAs(User::factory()->make());
+
     $this->get('/transactions')
         ->assertOk()
         ->assertSee('No transactions yet')
@@ -42,6 +55,8 @@ test('transaction pages do not show sample transactions', function () {
 });
 
 test('the dashboard does not show sample notifications', function () {
+    $this->actingAs(User::factory()->make());
+
     $this->get('/dashboard')
         ->assertOk()
         ->assertSee('No notifications.')
@@ -49,6 +64,8 @@ test('the dashboard does not show sample notifications', function () {
 });
 
 test('categories show empty states without sample categories', function () {
+    $this->actingAs(User::factory()->make());
+
     $this->get('/categories')
         ->assertOk()
         ->assertSee('No expense categories yet')

@@ -1,29 +1,36 @@
 <?php
 
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| BucksFlow — frontend-only routes
-|--------------------------------------------------------------------------
-|
-| Every route uses Route::view(), which renders a Blade view directly
-| without a controller. When you build the backend, swap each one for a
-| controller, e.g. Route::get('/transactions', [TransactionController::class, 'index']).
-|
-*/
 
 Route::view('/', 'welcome')->name('home');
 
-Route::view('/login', 'auth.login')->name('login');
-Route::view('/register', 'auth.register')->name('register');
-Route::view('/forgot-password', 'auth.forgot-password')->name('password.request');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:5,1');
+    Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
+    Route::post('/register', [RegisteredUserController::class, 'store']);
+    Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('password.email');
+    Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
+    Route::post('/reset-password', [NewPasswordController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('password.update');
+});
 
-Route::view('/dashboard', 'dashboard')->name('dashboard');
-Route::view('/transactions', 'transactions.index')->name('transactions.index');
-Route::view('/income', 'transactions.index', ['type' => 'income'])->name('income');
-Route::view('/expenses', 'transactions.index', ['type' => 'expense'])->name('expenses');
-Route::view('/categories', 'categories.index')->name('categories.index');
-Route::view('/budgets', 'budgets.index')->name('budgets.index');
-Route::view('/reports', 'reports.index')->name('reports.index');
-Route::view('/settings', 'settings.index')->name('settings');
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::view('/transactions', 'transactions.index')->name('transactions.index');
+    Route::view('/income', 'transactions.index', ['type' => 'income'])->name('income');
+    Route::view('/expenses', 'transactions.index', ['type' => 'expense'])->name('expenses');
+    Route::view('/categories', 'categories.index')->name('categories.index');
+    Route::view('/budgets', 'budgets.index')->name('budgets.index');
+    Route::view('/reports', 'reports.index')->name('reports.index');
+    Route::view('/settings', 'settings.index')->name('settings');
+});

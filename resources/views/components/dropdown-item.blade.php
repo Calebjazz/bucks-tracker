@@ -1,4 +1,4 @@
-@props(['icon' => null, 'href' => null, 'danger' => false])
+@props(['icon' => null, 'href' => null, 'danger' => false, 'type' => 'button'])
 
 @php
     $classes = 'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm font-medium transition-colors focus:outline-none '
@@ -11,7 +11,7 @@
         {{ $slot }}
     </a>
 @else
-    <button type="button" role="menuitem" {{ $attributes->class($classes) }}>
+    <button type="{{ $type }}" role="menuitem" {{ $attributes->class($classes) }}>
         @if ($icon)<x-icon :name="$icon" @class(['size-4', 'text-slate-400' => ! $danger]) />@endif
         {{ $slot }}
     </button>
