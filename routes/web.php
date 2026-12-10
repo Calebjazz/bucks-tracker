@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -29,7 +30,8 @@ Route::middleware('auth')->group(function () {
     Route::view('/transactions', 'transactions.index')->name('transactions.index');
     Route::view('/income', 'transactions.index', ['type' => 'income'])->name('income');
     Route::view('/expenses', 'transactions.index', ['type' => 'expense'])->name('expenses');
-    Route::view('/categories', 'categories.index')->name('categories.index');
+    Route::resource('categories', CategoryController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
     Route::view('/budgets', 'budgets.index')->name('budgets.index');
     Route::view('/reports', 'reports.index')->name('reports.index');
     Route::view('/settings', 'settings.index')->name('settings');

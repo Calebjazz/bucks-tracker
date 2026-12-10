@@ -144,6 +144,16 @@ function openDialog(id, trigger) {
         clearErrors(form);
         fillForm(form, fill.fields ?? {});
         syncCategoryOptions(form);
+
+        if (id === 'category-modal') {
+            if (trigger?.dataset.categoryAction) {
+                form.action = trigger.dataset.categoryAction;
+                form.elements.namedItem('_method').value = 'PUT';
+            } else {
+                form.action = form.dataset.defaultAction;
+                form.elements.namedItem('_method').value = 'POST';
+            }
+        }
     }
 
     if (title) {
@@ -197,7 +207,11 @@ document.addEventListener('click', (event) => {
 
     if (deleteTrigger) {
         const dialog = document.getElementById('confirm-dialog');
-        pendingDelete = { element: deleteTrigger.closest('[data-deletable]'), name: deleteTrigger.dataset.confirmDelete };
+        pendingDelete = {
+            element: deleteTrigger.closest('[data-deletable]'),
+            name: deleteTrigger.dataset.confirmDelete,
+            formId: deleteTrigger.dataset.confirmForm,
+        };
         dialog.querySelector('[data-confirm-name]').textContent = pendingDelete.name;
         dialog.querySelector('[data-confirm-note]').textContent = deleteTrigger.dataset.confirmNote ?? '';
         dialog.showModal();
@@ -212,8 +226,13 @@ document.addEventListener('click', (event) => {
             setLoading(accept, false);
             accept.closest('dialog').close();
 
-            const { element, name } = pendingDelete;
+            const { element, name, formId } = pendingDelete;
             pendingDelete = null;
+
+            if (formId) {
+                document.getElementById(formId)?.requestSubmit();
+                return;
+            }
 
             if (element) {
                 element.style.transition = 'opacity 200ms ease';

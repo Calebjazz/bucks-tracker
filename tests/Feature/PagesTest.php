@@ -1,6 +1,10 @@
 <?php
 
+use App\Models\Category;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
 
 test('public and authentication pages render', function (string $url) {
     $this->get($url)->assertOk();
@@ -71,4 +75,82 @@ test('categories show empty states without sample categories', function () {
         ->assertSee('No expense categories yet')
         ->assertSee('No income categories yet')
         ->assertDontSee('Rent & Housing');
+});
+
+test('a user can create, update, and delete categories', function () {
+    $user = User::factory()->create();
+    $this->actingAs($user);
+
+    $this->post('/categories', [
+        'name' => 'Groceries',
+        'type' => 'expense',
+        'icon' => 'shopping-cart',
+        'color' => '#16A34A',
+    ])->assertRedirect('/categories');
+
+    $category = Category::where('user_id', $user->id)->first();
+
+    expect($category)
+        ->name->toBe('Groceries')
+        ->slug->toBe('groceries')
+        ->type->toBe('expense');
+
+    $this->put("/categories/{$category->id}", [
+        'name' => 'Food',
+        'type' => 'expense',
+        'icon' => 'utensils',
+        'color' => '#EA580C',
+    ])->assertRedirect('/categories');
+
+    expect($category->fresh())
+        ->name->toBe('Food')
+        ->slug->toBe('food')
+        ->icon->toBe('utensils');
+
+    $this->delete("/categories/{$category->id}")
+        ->assertRedirect('/categories');
+
+    expect(Category::whereKey($category->id)->exists())->toBeFalse();
+});
+
+test('category names generate unique slugs for the user', function () {
+    $user = User::factory()->create();
+    $this->actingAs($user);
+
+    Category::factory()->create([
+        'user_id' => $user->id,
+        'name' => 'Groceries',
+        'slug' => 'groceries',
+    ]);
+
+    $this->post('/categories', [
+        'name' => 'Groceries',
+        'type' => 'expense',
+        'icon' => 'shopping-cart',
+        'color' => '#16A34A',
+    ])->assertRedirect('/categories');
+
+    expect(Category::where('user_id', $user->id)->pluck('slug')->all())
+        ->toContain('groceries')
+        ->toContain('groceries-2');
+});
+
+test('a user cannot modify another users categories', function () {
+    $owner = User::factory()->create();
+    $otherUser = User::factory()->create();
+    $category = Category::factory()->create(['user_id' => $owner->id]);
+
+    $this->actingAs($otherUser);
+
+    $this->put("/categories/{$category->id}", [
+        'name' => 'Changed',
+        'type' => 'expense',
+        'icon' => 'tag',
+        'color' => '#000000',
+    ])->assertNotFound();
+
+    $this->delete("/categories/{$category->id}")
+        ->assertNotFound();
+
+    expect($category->fresh()->name)->not->toBe('Changed');
 });
