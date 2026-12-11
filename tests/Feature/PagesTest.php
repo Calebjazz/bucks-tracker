@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Category;
+use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -65,6 +66,54 @@ test('the dashboard does not show sample notifications', function () {
         ->assertOk()
         ->assertSee('No notifications.')
         ->assertDontSee('2 unread');
+});
+
+test('the dashboard controller provides user financial data', function () {
+    $user = User::factory()->create();
+    $category = Category::factory()->for($user)->create([
+        'name' => 'Groceries',
+        'color' => '#16A34A',
+    ]);
+    Transaction::factory()->for($user)->create([
+        'category_id' => $category->id,
+        'type' => 'expense',
+        'amount' => 125000,
+        'description' => 'Weekly groceries',
+    ]);
+    Transaction::factory()->for($user)->income()->create([
+        'category_id' => null,
+        'amount' => 300000,
+        'description' => 'Salary',
+    ]);
+
+    $this->actingAs($user);
+
+    $this->get('/dashboard')
+        ->assertOk()
+        ->assertViewHas('balance', 175000.0)
+        ->assertViewHas('income', 300000.0)
+        ->assertViewHas('expenses', 125000.0)
+        ->assertSee('Weekly groceries')
+        ->assertSee('Groceries');
+});
+
+test('the dashboard controller isolates financial data between users', function () {
+    $user = User::factory()->create();
+    $otherUser = User::factory()->create();
+    $category = Category::factory()->for($otherUser)->create();
+
+    Transaction::factory()->for($otherUser)->create([
+        'category_id' => $category->id,
+        'amount' => 999999,
+    ]);
+
+    $this->actingAs($user);
+
+    $this->get('/dashboard')
+        ->assertOk()
+        ->assertViewHas('balance', 0)
+        ->assertViewHas('income', 0)
+        ->assertViewHas('expenses', 0);
 });
 
 test('categories show empty states without sample categories', function () {
