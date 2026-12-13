@@ -27,7 +27,7 @@
                             'type' => $transaction['type'],
                             'amount' => $transaction['amount'],
                             'description' => $transaction['description'],
-                            'category' => $transaction['category'],
+                            'category_id' => $transaction['category_id'],
                             'date' => $transaction['date']->toDateString(),
                             'notes' => $transaction['notes'],
                         ],
@@ -35,6 +35,10 @@
                 @endphp
                 <tr data-deletable class="transition-colors hover:bg-slate-50/70">
                     <td class="w-full max-w-0 px-5 py-3.5">
+                        <form id="delete-transaction-{{ $transaction['id'] }}" method="POST" action="{{ route('transactions.destroy', $transaction['id']) }}" class="hidden">
+                            @csrf
+                            @method('DELETE')
+                        </form>
                         <div class="flex items-center gap-3">
                             <x-category-icon :category="$category" size="sm" />
                             <div class="min-w-0">
@@ -67,8 +71,8 @@
                             @if ($withView)
                                 <x-dropdown-item icon="eye" :href="route('transactions.index', ['search' => $transaction['description']])">View details</x-dropdown-item>
                             @endif
-                            <x-dropdown-item icon="pencil" data-dialog-open="transaction-modal" :data-dialog-fill="$editData">Edit</x-dropdown-item>
-                            <x-dropdown-item icon="trash" danger :data-confirm-delete="$transaction['description']">Delete</x-dropdown-item>
+                            <x-dropdown-item icon="pencil" data-dialog-open="transaction-modal" :data-dialog-fill="$editData" :data-transaction-action="route('transactions.update', $transaction['id'])">Edit</x-dropdown-item>
+                            <x-dropdown-item icon="trash" danger :data-confirm-delete="$transaction['description']" :data-confirm-form="'delete-transaction-'.$transaction['id']">Delete</x-dropdown-item>
                         </x-dropdown>
                     </td>
                 </tr>

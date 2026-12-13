@@ -40,7 +40,9 @@
                 @if ($categoryData)
                     @php
                         $tableTransactions = $recentTransactions->map(fn ($transaction) => [
+                            'id' => $transaction->id,
                             'category' => $transaction->category?->slug ?? 'uncategorised',
+                            'category_id' => $transaction->category_id,
                             'type' => $transaction->type,
                             'amount' => (float) $transaction->amount,
                             'description' => $transaction->description,
@@ -74,4 +76,36 @@
             @endif
         </x-card>
     </div>
+
+    <x-modal id="transaction-modal" title="Edit transaction" description="Update this transaction." width="max-w-lg">
+        <form method="POST" action="{{ route('transactions.store') }}" data-default-action="{{ route('transactions.store') }}" class="flex flex-col gap-5 p-6">
+            @csrf
+            <input type="hidden" name="_method" value="POST">
+            <x-form.type-toggle name="type" checked="expense" />
+            <div class="grid gap-4 sm:grid-cols-2">
+                <x-form.input label="Amount" name="amount" type="number" step="0.01" min="0.01" required />
+                <x-form.input label="Date" name="date" type="date" required />
+            </div>
+            <x-form.input label="Description" name="description" maxlength="255" required />
+            <div class="flex flex-col gap-1.5">
+                <label for="dashboard-transaction-category" class="text-xs font-medium text-muted">Category</label>
+                <select id="dashboard-transaction-category" name="category_id" data-category-select
+                    class="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm shadow-xs">
+                    <option value="">Uncategorised</option>
+                    @foreach (['expense', 'income'] as $type)
+                        <optgroup label="{{ ucfirst($type) }}" data-type="{{ $type }}">
+                            @foreach ($categories->where('type', $type) as $category)
+                                <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            @endforeach
+                        </optgroup>
+                    @endforeach
+                </select>
+            </div>
+            <x-form.textarea label="Notes" name="notes" rows="3" />
+            <div class="flex justify-end gap-2 border-t border-line pt-4">
+                <x-button variant="secondary" data-dialog-close>Cancel</x-button>
+                <x-button type="submit" icon="check">Save transaction</x-button>
+            </div>
+        </form>
+    </x-modal>
 </x-layouts.app>

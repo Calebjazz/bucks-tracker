@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -28,9 +29,12 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::view('/transactions', 'transactions.index')->name('transactions.index');
-    Route::view('/income', 'transactions.index', ['type' => 'income'])->name('income');
-    Route::view('/expenses', 'transactions.index', ['type' => 'expense'])->name('expenses');
+    Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
+    Route::post('/transactions', [TransactionController::class, 'store'])->name('transactions.store');
+    Route::put('/transactions/{transaction}', [TransactionController::class, 'update'])->name('transactions.update');
+    Route::delete('/transactions/{transaction}', [TransactionController::class, 'destroy'])->name('transactions.destroy');
+    Route::get('/income', [TransactionController::class, 'index'])->defaults('type', 'income')->name('income');
+    Route::get('/expenses', [TransactionController::class, 'index'])->defaults('type', 'expense')->name('expenses');
     Route::resource('categories', CategoryController::class)
         ->only(['index', 'store', 'update', 'destroy']);
     Route::view('/budgets', 'budgets.index')->name('budgets.index');

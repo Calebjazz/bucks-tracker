@@ -154,6 +154,16 @@ function openDialog(id, trigger) {
                 form.elements.namedItem('_method').value = 'POST';
             }
         }
+
+        if (id === 'transaction-modal') {
+            if (trigger?.dataset.transactionAction) {
+                form.action = trigger.dataset.transactionAction;
+                form.elements.namedItem('_method').value = 'PUT';
+            } else {
+                form.action = form.dataset.defaultAction;
+                form.elements.namedItem('_method').value = 'POST';
+            }
+        }
     }
 
     if (title) {

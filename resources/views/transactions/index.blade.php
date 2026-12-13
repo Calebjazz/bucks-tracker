@@ -27,6 +27,13 @@
 @endphp
 
 <x-layouts.app :title="$pageTitle" :description="$pageDescription">
+    <x-slot:actions>
+        <x-button icon="plus" data-dialog-open="transaction-modal"
+            :data-dialog-fill="json_encode(['title' => 'Add transaction', 'fields' => ['type' => 'expense', 'amount' => '', 'description' => '', 'category_id' => '', 'date' => now()->toDateString(), 'notes' => '']])">
+            Add transaction
+        </x-button>
+    </x-slot:actions>
+
     <x-card :padded="false">
         <form method="GET" action="{{ $baseRoute }}" class="grid gap-3 border-b border-line p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))_auto] lg:items-end">
             <div class="flex flex-col gap-1.5 sm:col-span-2 lg:col-span-1">
@@ -53,6 +60,11 @@
                 <label for="filter-category" class="text-xs font-medium text-muted">Category</label>
                 <select id="filter-category" name="category" class="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm shadow-xs">
                     <option value="">All categories</option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->slug }}" @selected($filters['category'] === $category->slug)>
+                            {{ $category->name }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 
@@ -74,7 +86,33 @@
             </div>
         </form>
 
-        @if ($hasFilters)
+        @if ($transactions->isNotEmpty())
+            @php
+                $categoryData = $categories
+                    ->mapWithKeys(fn ($category) => [$category->slug => [
+                        'name' => $category->name,
+                        'icon' => $category->icon,
+                        'color' => $category->color,
+                    ]])
+                    ->all();
+                $categoryData['uncategorised'] = [
+                    'name' => 'Uncategorised',
+                    'icon' => 'tag',
+                    'color' => '#94A3B8',
+                ];
+                $tableTransactions = $transactions->map(fn ($transaction) => [
+                    'id' => $transaction->id,
+                    'category' => $transaction->category?->slug ?? 'uncategorised',
+                    'category_id' => $transaction->category_id,
+                    'type' => $transaction->type,
+                    'amount' => (float) $transaction->amount,
+                    'description' => $transaction->description,
+                    'date' => $transaction->date,
+                    'notes' => $transaction->notes,
+                ]);
+            @endphp
+            <x-transactions-table :transactions="$tableTransactions" :categories="$categoryData" />
+        @elseif ($hasFilters)
             <x-empty-state icon="search" title="No transactions found" description="There is no transaction data to match these filters yet.">
                 <x-button variant="secondary" :href="$baseRoute">Clear filters</x-button>
             </x-empty-state>
@@ -82,4 +120,49 @@
             <x-empty-state icon="receipt" title="No transactions yet" description="Transactions will appear here once they are connected to the database." />
         @endif
     </x-card>
+
+    <x-modal id="transaction-modal" title="Add transaction" description="Record income or an expense." width="max-w-lg">
+        <form method="POST" action="{{ route('transactions.store') }}" data-default-action="{{ route('transactions.store') }}" class="flex flex-col gap-5 p-6">
+            @csrf
+            <input type="hidden" name="_method" value="POST">
+
+            <x-form.type-toggle name="type" :checked="old('type', 'expense')" />
+
+            <div class="grid gap-4 sm:grid-cols-2">
+                <x-form.input label="Amount" name="amount" type="number" step="0.01" min="0.01" required />
+
+                <x-form.input label="Date" name="date" type="date" :value="now()->toDateString()" required />
+            </div>
+
+            <x-form.input label="Description" name="description" maxlength="255" required />
+
+            <div class="flex flex-col gap-1.5">
+                <label for="transaction-category" class="text-xs font-medium text-muted">Category</label>
+                <select id="transaction-category" name="category_id" data-category-select
+                    class="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm shadow-xs">
+                    <option value="">Uncategorised</option>
+                    @foreach (['expense', 'income'] as $type)
+                        <optgroup label="{{ ucfirst($type) }}" data-type="{{ $type }}">
+                            @foreach ($categories->where('type', $type) as $category)
+                                <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            @endforeach
+                        </optgroup>
+                    @endforeach
+                </select>
+            </div>
+
+            <x-form.textarea label="Notes" name="notes" rows="3" />
+
+            @if ($errors->any())
+                <p class="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-400">
+                    {{ $errors->first() }}
+                </p>
+            @endif
+
+            <div class="flex justify-end gap-2 border-t border-line pt-4">
+                <x-button variant="secondary" data-dialog-close>Cancel</x-button>
+                <x-button type="submit" icon="check">Save transaction</x-button>
+            </div>
+        </form>
+    </x-modal>
 </x-layouts.app>

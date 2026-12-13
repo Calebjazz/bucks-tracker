@@ -108,6 +108,10 @@ class DashboardController extends Controller
             ->values();
 
         $recentTransactions = $transactions->take(5);
+        $categories = $user->categories()
+            ->orderBy('type')
+            ->orderBy('name')
+            ->get();
 
         return view('dashboard', [
             'balance' => $income - $expenses,
@@ -119,6 +123,7 @@ class DashboardController extends Controller
             'recentTransactions' => $recentTransactions,
             'budgetsToWatch' => $budgets,
             'budgets' => $budgets,
+            'categories' => $categories,
         ]);
     }
 }

@@ -203,3 +203,67 @@ test('a user cannot modify another users categories', function () {
 
     expect($category->fresh()->name)->not->toBe('Changed');
 });
+
+test('a user can create, update, and delete transactions', function () {
+    $user = User::factory()->create();
+    $category = Category::factory()->for($user)->create([
+        'type' => 'expense',
+        'name' => 'Groceries',
+    ]);
+    $this->actingAs($user);
+
+    $this->post('/transactions', [
+        'type' => 'expense',
+        'amount' => '125000',
+        'description' => 'Weekly groceries',
+        'category_id' => $category->id,
+        'date' => '2026-12-13',
+        'notes' => 'Market run',
+    ])->assertRedirect();
+
+    $transaction = Transaction::where('user_id', $user->id)->first();
+
+    expect($transaction)
+        ->description->toBe('Weekly groceries')
+        ->amount->toBe('125000.00');
+
+    $this->put("/transactions/{$transaction->id}", [
+        'type' => 'expense',
+        'amount' => '130000',
+        'description' => 'Updated groceries',
+        'category_id' => $category->id,
+        'date' => '2026-12-14',
+        'notes' => null,
+    ])->assertRedirect();
+
+    expect($transaction->fresh())
+        ->description->toBe('Updated groceries')
+        ->amount->toBe('130000.00');
+
+    $this->delete("/transactions/{$transaction->id}")
+        ->assertRedirect();
+
+    expect(Transaction::whereKey($transaction->id)->exists())->toBeFalse();
+});
+
+test('a user cannot modify another users transactions', function () {
+    $owner = User::factory()->create();
+    $otherUser = User::factory()->create();
+    $transaction = Transaction::factory()->for($owner)->uncategorised()->create();
+
+    $this->actingAs($otherUser);
+
+    $this->put("/transactions/{$transaction->id}", [
+        'type' => 'expense',
+        'amount' => '100',
+        'description' => 'Changed',
+        'category_id' => null,
+        'date' => '2026-12-13',
+        'notes' => null,
+    ])->assertNotFound();
+
+    $this->delete("/transactions/{$transaction->id}")
+        ->assertNotFound();
+
+    expect($transaction->fresh()->description)->not->toBe('Changed');
+});
