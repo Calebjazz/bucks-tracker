@@ -59,6 +59,9 @@
             @endif
         </x-card>
         <x-card title="Budgets to watch">
+            <x-slot:actions>
+                <x-button variant="secondary" size="sm" href="{{ route('budgets.index') }}">Manage budgets</x-button>
+            </x-slot:actions>
             @if ($budgetsToWatch->isNotEmpty())
                 <div class="space-y-4">
                     @foreach ($budgetsToWatch as $budget)
@@ -67,12 +70,12 @@
                                 <span class="font-medium text-ink">{{ $budget['category']->name }}</span>
                                 <span class="text-muted tabular-nums">{{ number_format($budget['spent']) }} / {{ number_format($budget['amount']) }}</span>
                             </div>
-                            <x-progress :value="$budget['percentage']" :status="$budget['percentage'] >= 100 ? 'danger' : ($budget['percentage'] >= 85 ? 'warning' : 'success')" class="mt-2" />
+                            <x-progress :value="$budget['percentage']" :max="100" :status="$budget['percentage'] >= 100 ? 'exceeded' : ($budget['percentage'] >= 85 ? 'warning' : 'ok')" class="mt-2" />
                         </div>
                     @endforeach
                 </div>
             @else
-                <x-empty-state icon="target" title="No budgets yet" description="Budget summaries will appear here once budget data is available." />
+                <x-empty-state icon="target" title="No budgets yet" description="Set a monthly limit for an expense category to see it here." />
             @endif
         </x-card>
     </div>

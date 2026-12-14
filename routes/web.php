@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TransactionController;
@@ -37,7 +38,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/expenses', [TransactionController::class, 'index'])->defaults('type', 'expense')->name('expenses');
     Route::resource('categories', CategoryController::class)
         ->only(['index', 'store', 'update', 'destroy']);
-    Route::view('/budgets', 'budgets.index')->name('budgets.index');
+    Route::resource('budgets', BudgetController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
     Route::view('/reports', 'reports.index')->name('reports.index');
     Route::view('/settings', 'settings.index')->name('settings');
 });

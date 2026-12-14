@@ -164,6 +164,16 @@ function openDialog(id, trigger) {
                 form.elements.namedItem('_method').value = 'POST';
             }
         }
+
+        if (id === 'budget-modal') {
+            if (trigger?.dataset.budgetAction) {
+                form.action = trigger.dataset.budgetAction;
+                form.elements.namedItem('_method').value = 'PUT';
+            } else {
+                form.action = form.dataset.defaultAction;
+                form.elements.namedItem('_method').value = 'POST';
+            }
+        }
     }
 
     if (title) {
