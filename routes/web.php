@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
@@ -40,6 +41,6 @@ Route::middleware('auth')->group(function () {
         ->only(['index', 'store', 'update', 'destroy']);
     Route::resource('budgets', BudgetController::class)
         ->only(['index', 'store', 'update', 'destroy']);
-    Route::view('/reports', 'reports.index')->name('reports.index');
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::view('/settings', 'settings.index')->name('settings');
 });
