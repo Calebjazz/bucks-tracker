@@ -410,13 +410,6 @@ document.addEventListener('click', (event) => {
         }
     }
 
-    /* Demo only: a controller will mark notifications as read in the database. */
-    if (event.target.closest('[data-mark-all-read]')) {
-        document.querySelectorAll('[data-unread-dot], [data-unread-badge]').forEach((element) => element.remove());
-        document.querySelector('[data-notifications-trigger]')?.setAttribute('aria-label', 'Notifications');
-        event.target.closest('[data-mark-all-read]').disabled = true;
-    }
-
     const passwordToggle = event.target.closest('[data-password-toggle]');
 
     if (passwordToggle) {

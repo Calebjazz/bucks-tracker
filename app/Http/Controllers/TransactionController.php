@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Transaction;
+use App\Notifications\BudgetLimitReached;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -67,7 +68,8 @@ class TransactionController extends Controller
     {
         $validated = $this->validateTransaction($request);
 
-        $request->user()->transactions()->create($validated);
+        $transaction = $request->user()->transactions()->create($validated);
+        $this->notifyIfBudgetExceeded($transaction);
 
         return redirect()->back()
             ->with('status', 'Transaction created.');
@@ -80,6 +82,7 @@ class TransactionController extends Controller
         $validated = $this->validateTransaction($request);
 
         $transaction->update($validated);
+        $this->notifyIfBudgetExceeded($transaction);
 
         return redirect()->back()
             ->with('status', 'Transaction updated.');
@@ -113,6 +116,44 @@ class TransactionController extends Controller
         ]);
 
         return $validated;
+    }
+
+    /**
+     * Send a one-per-month notification when an expense pushes its category over budget.
+     */
+    private function notifyIfBudgetExceeded(Transaction $transaction): void
+    {
+        if ($transaction->type !== 'expense' || $transaction->category_id === null) {
+            return;
+        }
+
+        $user = $transaction->user;
+        $budget = $user->budgets()
+            ->with('category')
+            ->where('category_id', $transaction->category_id)
+            ->where('notify', true)
+            ->first();
+
+        if ($budget === null) {
+            return;
+        }
+
+        $currentMonthStart = now()->startOfMonth();
+        $spent = (float) $user->transactions()
+            ->where('category_id', $budget->category_id)
+            ->where('type', 'expense')
+            ->where('date', '>=', $currentMonthStart)
+            ->sum('amount');
+
+        $alreadyNotifiedThisMonth = $user->notifications()
+            ->where('type', BudgetLimitReached::class)
+            ->where('data->budget_id', $budget->id)
+            ->where('created_at', '>=', $currentMonthStart)
+            ->exists();
+
+        if ($spent >= (float) $budget->amount && ! $alreadyNotifiedThisMonth) {
+            $user->notify(new BudgetLimitReached($budget, $spent));
+        }
     }
 
     private function authorizeOwner(Request $request, Transaction $transaction): void

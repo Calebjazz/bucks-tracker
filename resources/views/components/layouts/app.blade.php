@@ -12,8 +12,16 @@
 
 @php
     $user = auth()->user();
-    $notifications = [];
-    $unreadCount = 0;
+    $unreadCount = $user?->unreadNotifications()->count() ?? 0;
+    $notifications = $user?->notifications()->latest()->take(5)->get()
+        ->map(fn ($notification) => [
+            'title' => $notification->data['title'] ?? 'Notification',
+            'icon' => $notification->data['icon'] ?? 'bell',
+            'tone' => $notification->data['tone'] ?? 'neutral',
+            'time' => $notification->created_at->diffForHumans(),
+            'unread' => $notification->unread(),
+            'href' => route('notifications.show', $notification->id),
+        ]) ?? [];
 
     $navigation = [
         ['label' => 'Overview', 'route' => 'dashboard', 'icon' => 'layout-dashboard'],
@@ -126,12 +134,14 @@
 
                     <div class="flex items-center justify-between px-2.5 pt-1.5 pb-2">
                         <p class="text-sm font-semibold">Notifications</p>
-                        {{-- Later: a POST to a route that marks them read in the database. --}}
-                        <button type="button" role="menuitem" data-mark-all-read @disabled(! $unreadCount)
-                            class="rounded text-xs font-medium text-brand-700 dark:text-brand-400 hover:underline disabled:text-muted disabled:no-underline">Mark all as read</button>
+                        <form method="POST" action="{{ route('notifications.read-all') }}">
+                            @csrf
+                            <button type="submit" role="menuitem" @disabled(! $unreadCount)
+                                class="rounded text-xs font-medium text-brand-700 dark:text-brand-400 hover:underline disabled:text-muted disabled:no-underline">Mark all as read</button>
+                        </form>
                     </div>
                     @forelse ($notifications as $notification)
-                        <a href="{{ route('budgets.index') }}" role="menuitem" class="flex gap-3 rounded-lg px-2.5 py-2.5 hover:bg-slate-50 focus:bg-slate-50 focus:outline-none">
+                        <a href="{{ $notification['href'] }}" role="menuitem" class="flex gap-3 rounded-lg px-2.5 py-2.5 hover:bg-slate-50 focus:bg-slate-50 focus:outline-none">
                             <span @class([
                                 'flex size-8 shrink-0 items-center justify-center rounded-full',
                                 'bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400' => $notification['tone'] === 'danger',
